@@ -1,0 +1,842 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wat zei je?</title>
+<meta name="claude:search" content="Een kleurrijk Nederlands woordenboek voor jongerentaal. Je zoekt, sorteert en filtert woorden uit categorieën als sociale media, straattaal en gaming en klapt een woord uit voor betekenis, voorbeeld en herkomst. Met een draaiende woordkaart en stickerachtige kaarten. Bedoeld voor ouderen die jongerentaal niet snappen. Lijkt op een slang-woordenboek of Urban Dictionary in het Nederlands.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* LAYOUT: zwevende pil-kop. Startpagina = grote kop met een draaiende woordkaart en schommelende chatbellen, een schuine lopende woordenband,
+   een verspringend tegelraster en een woord van de dag. Categoriepagina = kleurblok in de kleur van de categorie met een overlappend
+   zoekpaneel en losse stickerkaarten per woord. Elke categorie krijgt automatisch een kleur uit het palet p1 tot p6. */
+:root{
+  --bg:#FAF8FF; --surface:#FFFFFF; --ink:#17143F; --muted:#5C5887; --line:#E3DEF7;
+  --edge:#17143F; --hard:#17143F; --focus:#17143F; --link:#5A2FD6; --mark:#FFE07A;
+  --p1:#7A52F4; --p1i:#FFFFFF; --p1s:#E9E2FF;
+  --p2:#FF7352; --p2i:#17143F; --p2s:#FFE3DA;
+  --p3:#22C3A3; --p3i:#17143F; --p3s:#D3F6EE;
+  --p4:#4AA8F5; --p4i:#17143F; --p4s:#DAEDFF;
+  --p5:#F76BAA; --p5i:#17143F; --p5s:#FFE0EE;
+  --p6:#FFC83D; --p6i:#17143F; --p6s:#FFF0C2;
+  --f-display:'Unbounded','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#110F2B; --surface:#1B1840; --ink:#F2EFFF; --muted:#B5B0DD; --line:#34306A;
+  --edge:#8E86E6; --hard:#05041A; --focus:#FFFFFF; --link:#BBA8FF; --mark:#6B5B14;
+  --p1:#9A80FF; --p1i:#120B35; --p1s:#2C2563;
+  --p2:#FF8D6E; --p2i:#140E33; --p2s:#4A2A28;
+  --p3:#35D4B5; --p3i:#140E33; --p3s:#123F3B;
+  --p4:#66BBFF; --p4i:#140E33; --p4s:#1B3659;
+  --p5:#FF86BC; --p5i:#140E33; --p5s:#47223D;
+  --p6:#FFD25E; --p6i:#140E33; --p6s:#463D16;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{font-size:100%}
+html[data-size="l"]{font-size:120%}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--f-body);-webkit-text-size-adjust:100%;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+main{overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1[tabindex="-1"]:focus{outline:none}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.spot :focus-visible,.chead :focus-visible{outline-color:var(--ci)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:72rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lab{font:500 .74rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+.btn{border:2px solid var(--edge);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;background:var(--p1);color:var(--p1i);box-shadow:3px 3px 0 var(--hard);transition:transform .12s ease,box-shadow .12s ease;display:inline-flex;gap:.4rem;align-items:center;text-decoration:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.small{padding:.38rem .9rem;font-size:.92rem}
+.btn[aria-pressed="true"]{background:var(--p6);color:var(--p6i)}
+.input,select.input{width:100%;background:var(--surface);border:2px solid var(--edge);border-radius:12px;padding:.55rem .8rem;min-height:2.9rem}
+.input:focus-visible{border-color:var(--p1)}
+.chip{border:2px solid var(--edge);background:var(--surface);color:var(--ink);padding:.28rem .85rem;border-radius:999px;cursor:pointer;font-size:.95rem;font-weight:500;transition:transform .12s ease,background-color .12s ease}
+.chip:hover{transform:translateY(-2px) rotate(-2deg);background:var(--p6);color:var(--p6i)}
+.chip[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--ci,var(--bg))}
+
+.site-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + .6rem);z-index:20;margin-top:.6rem}
+.head-pill{display:flex;align-items:center;gap:.4rem .9rem;flex-wrap:wrap;background:var(--surface);border:2px solid var(--edge);border-radius:30px;padding:.45rem .55rem .45rem 1rem;box-shadow:4px 4px 0 var(--hard)}
+.brand{display:flex;align-items:center;gap:.5rem;font:800 1.15rem var(--f-display);letter-spacing:-.04em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:2rem;height:2rem;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover svg{transform:rotate(-14deg) scale(1.12)}
+.nav{display:flex;gap:.25rem;overflow-x:auto;flex:1 1 20rem;min-width:0;scrollbar-width:none;padding:.2rem .2rem .2rem 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:.32rem .8rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;border:2px solid transparent}
+.nav a:hover{background:var(--c);color:var(--ci);border-color:var(--edge)}
+.nav a[aria-current="page"]{background:var(--c);color:var(--ci);border-color:var(--edge);font-weight:700}
+.head-tools{display:flex;gap:.4rem;margin-left:auto}
+.iconbtn{border:2px solid var(--edge);background:var(--surface);border-radius:999px;min-width:2.5rem;height:2.5rem;padding:0 .7rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;font-weight:700}
+.iconbtn:hover{background:var(--p6);color:var(--p6i)}
+.iconbtn[aria-pressed="true"]{background:var(--p3);color:var(--p3i)}
+.iconbtn svg{width:1.1rem;height:1.1rem}
+@media (max-width:860px){.nav{order:3;flex-basis:100%}.head-pill{padding-left:.9rem}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:2rem 3rem;align-items:center;padding-block:3rem 2.5rem}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:2rem 1.5rem}}
+.hero h1{font:800 clamp(2rem,5.2vw,3.6rem)/1.08 var(--f-display);letter-spacing:-.045em;margin-top:.8rem}
+.hl{background:linear-gradient(transparent 62%,var(--mark) 62% 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:mark .9s .5s ease-out backwards}
+@keyframes mark{from{background-size:0% 100%}}
+.lead{margin-top:1.1rem;font-size:1.2rem;color:var(--muted);max-width:34rem}
+.bigsearch{display:flex;gap:.4rem;margin-top:1.6rem;background:var(--surface);border:2px solid var(--edge);border-radius:999px;padding:.35rem;max-width:34rem;box-shadow:5px 5px 0 var(--hard)}
+.bigsearch input{flex:1;min-width:0;border:0;background:transparent;padding:.5rem 1rem;outline:none}
+.bigsearch:focus-within{border-color:var(--p1);box-shadow:5px 5px 0 var(--p1)}
+.try{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;align-items:center}
+.try .lab{margin-right:.25rem}
+.chip.surprise{background:var(--p5);color:var(--p5i)}
+
+.stage{position:relative;display:flex;flex-direction:column;padding:1rem .5rem 1rem 0}
+.shape{position:absolute;pointer-events:none;animation:drift 7s ease-in-out infinite}
+.shape.s1{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--p3);border:2px solid var(--edge);right:-.4rem;top:-.6rem}
+.shape.s2{width:3.4rem;height:3.4rem;background:var(--p5);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:-.8rem;bottom:1rem;animation-duration:9s;animation-delay:-3s}
+.shape.s3{width:2.4rem;height:2.4rem;border-radius:50%;border:6px solid var(--p4);right:2rem;bottom:-.4rem;animation-duration:8s;animation-delay:-1.5s}
+@keyframes drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:8px -14px;rotate:14deg}}
+.bubble{position:relative;z-index:2;max-width:86%;padding:.75rem 1rem;border:2px solid var(--edge);border-radius:20px;box-shadow:3px 3px 0 var(--hard);animation:bob 5s ease-in-out infinite}
+.bubble .who{display:block;font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:.15rem}
+.bubble.young{align-self:flex-start;background:var(--p3);color:var(--p3i);border-bottom-left-radius:4px;rotate:-1.5deg}
+.bubble.old{align-self:flex-end;background:var(--p2);color:var(--p2i);border-bottom-right-radius:4px;rotate:1.5deg;margin-top:.9rem;animation-delay:-2.2s;animation-duration:6s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.w{border:0;background:none;padding:0;cursor:pointer;font-weight:700;color:inherit;text-decoration:underline wavy;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.w:hover{background:rgba(255,255,255,.45)}
+
+.spot{position:relative;z-index:1;margin-top:-1.1rem;padding:2.1rem 1.4rem 1.3rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:28px;box-shadow:7px 7px 0 var(--hard);rotate:-2deg;transition:background-color .45s ease,color .45s ease}
+.spot .lab{color:inherit;opacity:.75}
+.spot-body{perspective:700px;min-height:11.5rem}
+.spot-body.flip{animation:flipin .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes flipin{from{transform:rotateX(-75deg) translateY(12px);opacity:0}}
+.spot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;align-items:center}
+.spot-cat{font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:.05rem .6rem}
+.spot-word{font:800 clamp(2.2rem,6vw,3.5rem)/1.02 var(--f-display);letter-spacing:-.04em;margin-top:.9rem;overflow-wrap:anywhere}
+.spot-eq{margin-top:.7rem;font:500 .8rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.spot-mean{font:700 clamp(1.3rem,3vw,1.7rem)/1.25 var(--f-body);margin-top:.15rem}
+.spot-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+
+.section{padding-block:2.25rem}
+.sec-title{font:800 clamp(1.7rem,4vw,2.5rem)/1.1 var(--f-display);letter-spacing:-.04em}
+.sub{margin-top:.5rem;color:var(--muted);max-width:40rem}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:1.8rem;padding-bottom:2.5rem}
+@media (max-width:899px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px){.tile:nth-child(3n+2){margin-top:1.75rem;margin-bottom:-1.75rem}}
+.tile{position:relative;display:flex;flex-direction:column;gap:.55rem;min-height:15rem;padding:1.3rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:26px;box-shadow:5px 5px 0 var(--hard);text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
+.tile:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:9px 9px 0 var(--hard)}
+.tile:nth-child(even):hover{rotate:0deg;transform:translateY(-6px) rotate(1.2deg)}
+.tile-letter{position:absolute;right:-.5rem;bottom:-2.6rem;font:800 11rem/1 var(--f-display);opacity:.14;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tile:hover .tile-letter{transform:rotate(-10deg) scale(1.08)}
+.tile-count{font:500 .76rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:.05rem .65rem;align-self:flex-start}
+.tile h3{font:800 1.5rem/1.1 var(--f-display);letter-spacing:-.04em}
+.tile p{font-size:.98rem;max-width:17rem}
+.tile-words{margin-top:auto;display:flex;flex-wrap:wrap;gap:.35rem;position:relative}
+.tag{font-size:.84rem;font-weight:500;background:color-mix(in srgb,var(--ci) 14%,transparent);border:1.5px solid color-mix(in srgb,var(--ci) 40%,transparent);border-radius:999px;padding:.06rem .6rem}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem;margin-top:1.6rem}
+.why>div{background:var(--cs);border:2px solid var(--edge);border-radius:22px;padding:1.3rem;transition:rotate .25s ease}
+.why>div:nth-child(1){--cs:var(--p4s);rotate:-1deg}
+.why>div:nth-child(2){--cs:var(--p5s);rotate:.8deg}
+.why>div:nth-child(3){--cs:var(--p3s);rotate:-.6deg}
+.why>div:hover{rotate:0deg}
+.why h3{font:700 1.05rem/1.25 var(--f-display);letter-spacing:-.03em;margin-bottom:.45rem}
+.why p{color:var(--muted)}
+
+.foot{margin-top:3.5rem;background:var(--p1);color:var(--p1i);border-radius:36px 36px 0 0;border:2px solid var(--edge);border-bottom:0}
+.foot-in{padding-block:2.4rem 2.2rem;display:grid;gap:.8rem}
+.foot-mark{font:800 clamp(2.4rem,9vw,5rem)/1 var(--f-display);letter-spacing:-.06em}
+.foot p:last-child{max-width:36rem;opacity:.9}
+
+.chead{position:relative;background:var(--c);color:var(--ci);border-bottom:2px solid var(--edge);border-radius:0 0 40px 40px;padding-block:2rem 4.2rem;margin-top:-4.2rem;padding-top:6.4rem;overflow:hidden}
+.chead .shape{background:var(--ci);opacity:.13;border:0}
+.chead .sh1{width:9rem;height:9rem;border-radius:50%;right:12%;top:30%;clip-path:none}
+.chead .sh2{width:5rem;height:5rem;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:46%;bottom:14%;border-radius:0;animation-duration:9s;animation-delay:-2s}
+.chead .sh3{width:3rem;height:3rem;border-radius:50%;background:none;border:7px solid var(--ci);left:6%;top:48%;animation-duration:8s;animation-delay:-4s}
+.crumbs{font-size:.95rem;opacity:.85}
+.crumbs a{color:inherit}
+.chead-in{position:relative;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between;margin-top:.8rem}
+.chead h1{font:800 clamp(2.2rem,7vw,4.6rem)/1.02 var(--f-display);letter-spacing:-.05em;max-width:46rem}
+.cdesc{margin-top:.8rem;max-width:36rem;font-size:1.1rem}
+.sticker{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:6.8rem;height:6.8rem;border-radius:50%;background:var(--surface);color:var(--ink);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--hard);rotate:-9deg}
+.sticker b{font:800 2.2rem/1 var(--f-display);letter-spacing:-.05em}
+.sticker span{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+
+.toolpanel{position:relative;z-index:2;margin-top:-2.4rem;background:var(--surface);border:2px solid var(--edge);border-radius:24px;padding:1.1rem 1.2rem 1.2rem;box-shadow:6px 6px 0 var(--hard)}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field.search{flex:1 1 16rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:1rem;padding-top:.9rem;border-top:2px dashed var(--line)}
+.bar .count{font:500 .85rem var(--f-mono);color:var(--muted);margin-right:auto}
+
+.list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
+.letter{font:800 clamp(2.4rem,6vw,3.6rem)/1 var(--f-display);letter-spacing:-.04em;color:var(--c);-webkit-text-stroke:2px var(--edge);paint-order:stroke fill;margin-top:.9rem;padding-left:.4rem}
+.entry{background:var(--surface);border:2px solid var(--edge);border-radius:22px;box-shadow:4px 4px 0 var(--hard);transition:transform .18s ease,box-shadow .18s ease,background-color .25s ease}
+.entry:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}
+.entry.open{background:var(--cs)}
+.entry.flash{animation:flash 1.5s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c),4px 4px 0 var(--hard)}30%{box-shadow:0 0 0 9px var(--c),4px 4px 0 var(--hard)}100%{box-shadow:0 0 0 0 transparent,4px 4px 0 var(--hard)}}
+.entry h2{font-size:inherit;letter-spacing:0;margin:0}
+.entry-btn{width:100%;display:grid;grid-template-columns:3.1rem minmax(8rem,15rem) minmax(0,1fr) auto 2.5rem;grid-template-areas:"badge word teaser pop tog";gap:.25rem 1rem;align-items:center;text-align:left;background:none;border:0;padding:.85rem 1rem;cursor:pointer;border-radius:20px}
+.ebadge{grid-area:badge;display:grid;place-items:center;width:3.1rem;height:3.1rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:15px;font:800 1.4rem var(--f-display)}
+.wordblock{grid-area:word;min-width:0}
+.entry-word{display:block;font:700 1.3rem/1.15 var(--f-display);letter-spacing:-.04em;overflow-wrap:anywhere}
+.entry-soort{display:flex;flex-wrap:wrap;gap:.25rem .5rem;font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.badge{background:var(--c);color:var(--ci);border-radius:6px;padding:0 .4rem}
+.teaser{grid-area:teaser;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.teaser b{font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;display:block}
+.pop{grid-area:pop;display:inline-flex;gap:4px}
+.pop i{width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--edge);display:block}
+.pop i.on{background:var(--c)}
+.tog{grid-area:tog;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--c);color:var(--ci);border:2px solid var(--edge);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.tog svg{width:1.1rem;height:1.1rem}
+.entry.open .tog{transform:rotate(135deg)}
+@media (max-width:700px){
+  .entry-btn{grid-template-columns:3.1rem minmax(0,1fr) auto 2.5rem;grid-template-areas:"badge word pop tog" "teaser teaser teaser teaser";padding:.8rem}
+}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.entry.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden;min-height:0}
+.panel-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem 2rem;padding:.3rem 1.2rem 1.5rem}
+.f h3{font:500 .74rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.f.wide{grid-column:1/-1}
+.f .big{font-size:1.25rem;line-height:1.45;max-width:46rem}
+.ex{display:inline-block;background:var(--c);color:var(--ci);border:2px solid var(--edge);padding:.6rem 1rem;border-radius:18px 18px 18px 4px;max-width:100%;overflow-wrap:anywhere;font-weight:500}
+.gw{display:inline-block;border:2px dashed var(--edge);border-radius:12px;padding:.35rem .8rem;background:var(--surface);rotate:-1.2deg;font-weight:700}
+.entry.open .f{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.entry.open .f:nth-child(2){animation-delay:.06s}
+.entry.open .f:nth-child(3){animation-delay:.12s}
+.entry.open .f:nth-child(4){animation-delay:.18s}
+.entry.open .f:nth-child(5){animation-delay:.24s}
+.entry.open .f:nth-child(6){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.95)}}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 .1em}
+.empty{padding:2.2rem 1.2rem;border:2px dashed var(--edge);border-radius:22px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty b{display:block;font:800 3rem/1 var(--f-display);color:var(--ink);margin-bottom:.5rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-pill">
+      <a class="brand" href="#start" aria-label="Wat zei je? Naar de startpagina">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H14l-7 7v-7H8a4 4 0 0 1-4-4z" fill="var(--p5)" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/><text x="16" y="17" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="13" fill="var(--p5i)">?</text></svg>
+        Wat zei je?
+      </a>
+      <nav class="nav" id="nav" aria-label="Categorieën"></nav>
+      <div class="head-tools">
+        <button class="iconbtn" id="size" type="button" aria-label="Tekst groter of kleiner maken" aria-pressed="false" title="Tekstgrootte">A<span aria-hidden="true">+</span></button>
+        <button class="iconbtn" id="theme" type="button" aria-label="Wissel tussen licht en donker" title="Licht of donker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-mark">Wat zei je?</p>
+    <p>Gemaakt voor een opdracht over de invloed van sociale media op het taalgebruik van jongeren.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   DATA — HIER VOEG JE ZELF WOORDEN EN CATEGORIEËN TOE
+   Categorie toevoegen: kopieer een regel in CATEGORIEEN (slug = kleine letters, cijfers en streepjes).
+   Woord toevoegen: kopieer een blok in WOORDEN en pas de velden aan. 'cat' is de slug van de categorie.
+   pop: 1 = af en toe, 2 = regelmatig, 3 = heel vaak.
+   De kleur van een categorie volgt automatisch de volgorde in CATEGORIEEN (6 kleuren, daarna begint het palet opnieuw).
+   ===================================================================== */
+const CATEGORIEEN = [
+  {slug:'sociale-media', naam:'Sociale media', omschrijving:'Woorden van Instagram, TikTok, YouTube en uit groepsapps.'},
+  {slug:'straattaal', naam:'Straattaal', omschrijving:'Woorden uit de stad, vaak met Arabische, Surinaamse en Engelse invloed.'},
+  {slug:'gaming', naam:'Gaming', omschrijving:'Taal van spelers: van beginners tot kampioenen.'},
+  {slug:'memes-internet', naam:'Memes & internet', omschrijving:'Internetgrappen, trends en online gedrag.'},
+  {slug:'reacties', naam:'Reacties & uitroepen', omschrijving:'Korte woorden om te reageren, te complimenteren of te twijfelen.'},
+  {slug:'liefde-vriendschap', naam:'Liefde & vriendschap', omschrijving:'Daten, verliefd zijn en contact verbreken in jongerentaal.'}
+];
+
+const WOORDEN = [
+  /* ---------- Sociale media ---------- */
+  {cat:'sociale-media', woord:'Viral gaan', soort:'uitdrukking', pop:3,
+   betekenis:'Een bericht, foto of filmpje dat in korte tijd door enorm veel mensen wordt bekeken en gedeeld.',
+   voorbeeld:'Haar dansvideo is gisteren viral gegaan, al een miljoen views!',
+   herkomst:'Engels “viral”, afgeleid van “virus”: het verspreidt zich als een besmetting.',
+   gewoon:'razendsnel bekend worden'},
+   {cat:'sociale-media', woord:'DM', soort:'afkorting', pop:1, 
+   betekenis:'DM betekent letterlijk “Direct Message”, je stuurt dus iemand privé een direct bericht.', 
+   voorbeeld:'Ik stuur je wel een DM.', 
+   herkomst:'Het woord komt vanuit het Engels als private berichtfunctie in sociale media die rond 2005-2010 in gebruik kwam en later wereldwijd werd gebruikt.', 
+   gewoon:'privé bericht'},
+  {cat:'sociale-media', woord:'Influencer', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand met een groot online publiek die geld verdient door producten aan te prijzen of zijn of haar leven te delen.',
+   voorbeeld:'Ze is influencer en krijgt gratis kleding van merken.',
+   herkomst:'Engels “to influence”, beïnvloeden.',
+   gewoon:'online beroemdheid die volgers beïnvloedt'},
+  {cat:'sociale-media', woord:'Doomscrollen', soort:'werkwoord', pop:2,
+   betekenis:'Urenlang door negatief nieuws of sombere berichten blijven scrollen, ook al word je er onrustig van.',
+   voorbeeld:'Ik lag tot twee uur ’s nachts te doomscrollen.',
+   herkomst:'Engels “doom” (onheil) plus “scrollen”.',
+   gewoon:'onrustig door slecht nieuws blijven bladeren'},
+  {cat:'sociale-media', woord:'FOMO', soort:'afkorting', pop:3,
+   betekenis:'De angst om iets leuks te missen. Je ziet op sociale media wat anderen doen en voelt je buitengesloten of onder druk gezet om mee te doen.',
+   voorbeeld:'Ik ga toch maar naar dat feest, ik heb zoveel FOMO.',
+   herkomst:'Engels “fear of missing out”. Uitspraak: foh-moh.',
+   gewoon:'bang zijn iets te missen'},
+  {cat:'sociale-media', woord:'Stannen', soort:'werkwoord', pop:2,
+   betekenis:'Een heel fanatieke fan zijn van een artiest, serie of bekend persoon.',
+   voorbeeld:'Mijn zus stant al jaren dezelfde zangeres.',
+   herkomst:'Naar het nummer “Stan” van Eminem (2000), over een obsessieve fan.',
+   gewoon:'een grote fan zijn'},
+  {cat:'sociale-media', woord:'Sliden', soort:'werkwoord', pop:2,
+   betekenis:'Ongevraagd een privébericht sturen, meestal om te flirten. “In iemands DM’s sliden”. DM staat voor “direct message”.',
+   voorbeeld:'Hij probeerde in haar DM’s te sliden nadat ze een story had geplaatst.',
+   herkomst:'Engels “to slide into someone’s DMs”.',
+   gewoon:'iemand privé benaderen'},
+
+  /* ---------- Straattaal ---------- */
+  {cat:'straattaal', woord:'Wallah', soort:'uitroep', pop:3,
+   betekenis:'Ik zweer het. Je gebruikt het om te benadrukken dat je de waarheid spreekt of ergens van overtuigd bent.',
+   voorbeeld:'Wallah, ik heb het echt niet gedaan!',
+   herkomst:'Arabisch “wallah”, letterlijk “bij God”.',
+   gewoon:'echt waar, ik zweer het'},
+  {cat:'straattaal', woord:'Mattie', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Vriend of maat.',
+   voorbeeld:'Ik ga met mijn matties naar de stad.',
+   herkomst:'Via het Surinaams, waar “mati” vriend betekent. Het woord is verwant aan “maat”.',
+   gewoon:'vriend, maat'},
+  {cat:'straattaal', woord:'Jonge', soort:'uitroep', pop:3,
+   betekenis:'Aanspreekvorm voor een jongen of vriend. Ook een uitroep van verbazing of nadruk.',
+   voorbeeld:'Jonge, moet je dit zien!',
+   herkomst:'Verkorting van “jongen” in de Nederlandse straattaal.',
+   gewoon:'kerel, man'},
+  {cat:'straattaal', woord:'Safi', soort:'uitroep', pop:2,
+   betekenis:'Klaar, afgelopen, dat was het. Je sluit er een gesprek of discussie mee af.',
+   voorbeeld:'Ik heb nee gezegd. Safi.',
+   herkomst:'Arabisch, via het Marokkaans-Nederlands.',
+   gewoon:'klaar, punt uit'},
+  {cat:'straattaal', woord:'Fissa', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een feestje of gezellige bijeenkomst.',
+   voorbeeld:'Zaterdag is er fissa bij Ayoub thuis.',
+   herkomst:'Herkomst niet helemaal zeker. Vaak in verband gebracht met het Surinaams-Nederlands.',
+   gewoon:'feest'},
+  {cat:'straattaal', woord:'Boeie', soort:'uitroep', pop:3,
+   betekenis:'Het maakt me niet uit, het boeit me niet.',
+   voorbeeld:'Boeie, ik ga toch wel.',
+   herkomst:'Inkorting van “het boeit me niet”.',
+   gewoon:'het maakt mij niet uit'},
+  {cat:'straattaal', woord:'Flexen', soort:'werkwoord', pop:3,
+   betekenis:'Opscheppen over wat je hebt of kunt, zoals nieuwe schoenen of een mooie auto.',
+   voorbeeld:'Hij zit weer te flexen met zijn nieuwe telefoon.',
+   herkomst:'Engels “to flex”, je spieren laten zien.',
+   gewoon:'pronken, opscheppen'},
+
+  /* ---------- Gaming ---------- */
+  {cat:'gaming', woord:'GG', soort:'afkorting', pop:3,
+   betekenis:'Good game. Je zegt het na een potje om te laten zien dat het sportief was, ook als je verloor.',
+   voorbeeld:'GG, goed gespeeld allemaal.',
+   herkomst:'Engels “good game”.',
+   gewoon:'goed gespeeld'},
+  {cat:'gaming', woord:'Noob', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een beginner of iemand die het spel slecht beheerst. Soms een plagerige scheldnaam.',
+   voorbeeld:'Wat een noob, hij loopt de hele tijd tegen de muur.',
+   herkomst:'Verbastering van het Engelse “newbie”, nieuwkomer.',
+   gewoon:'beginneling, groentje'},
+  {cat:'gaming', woord:'Rage quitten', soort:'werkwoord', pop:2,
+   betekenis:'Uit woede midden in een spel stoppen, vaak na een verlies of een oneerlijk gevoel.',
+   voorbeeld:'Hij rage quitte nadat hij voor de derde keer verloor.',
+   herkomst:'Engels “rage” (woede) plus “quit” (stoppen).',
+   gewoon:'boos weglopen uit een spel'},
+  {cat:'gaming', woord:'Grinden', soort:'werkwoord', pop:2,
+   betekenis:'Steeds dezelfde taak in een spel herhalen om punten, geld of een hoger level te halen.',
+   voorbeeld:'Ik moet nog tien uur grinden voor die outfit.',
+   herkomst:'Engels “to grind”, malen of zwoegen.',
+   gewoon:'ploeteren, eentonig herhalen'},
+  {cat:'gaming', woord:'Lag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Vertraging in beeld of spel door een trage internetverbinding. Je personage reageert te laat.',
+   voorbeeld:'Door de lag kon ik niet meer ontwijken.',
+   herkomst:'Engels “to lag”, achterblijven.',
+   gewoon:'vertraging'},
+  {cat:'gaming', woord:'Clutch', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Een moeilijke situatie in je eentje oplossen, bijvoorbeeld als laatste overgebleven speler het potje winnen.',
+   voorbeeld:'Wat een clutch! Hij won het zomaar in zijn eentje tegen drie.',
+   herkomst:'Engels. Ook in de sport gebruikt voor beslissende momenten.',
+   gewoon:'beslissend op het kritieke moment'},
+  {cat:'gaming', woord:'Smurf', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Een ervaren speler die met een nieuw account tegen beginners speelt.',
+   voorbeeld:'Dit is vast een smurf, niemand mist zo weinig.',
+   herkomst:'Herkomst niet helemaal zeker. De term bestaat al jaren in online games.',
+   gewoon:'ervaren speler met een nepaccount'},
+
+  /* ---------- Memes & internet ---------- */
+  {cat:'memes-internet', woord:'Meme', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een afbeelding, filmpje of zin die door mensen wordt aangepast en razendsnel wordt doorgestuurd, meestal grappig bedoeld.',
+   voorbeeld:'Dat plaatje van die kat is gisteren een meme geworden.',
+   herkomst:'Bedacht door bioloog Richard Dawkins in 1976 voor ideeën die zich verspreiden zoals genen. Uitspraak: mîm.',
+   gewoon:'internetgrap'},
+  {cat:'memes-internet', woord:'Trollen', soort:'werkwoord', pop:2,
+   betekenis:'Online expres mensen irriteren of uitlokken om een reactie te krijgen.',
+   voorbeeld:'Hij trolt al weken op het forum.',
+   herkomst:'Engels “trolling”, mogelijk naar het slepend vissen met een lijn om iets te laten bijten.',
+   gewoon:'uitlokken, treiteren'},
+  {cat:'memes-internet', woord:'Clickbait', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een kop of plaatje dat je nieuwsgierig maakt om te klikken, terwijl de inhoud vaak tegenvalt.',
+   voorbeeld:'“Je gelooft nooit wat hij daarna deed!” is typische clickbait.',
+   herkomst:'Engels “click” plus “bait” (aas).',
+   gewoon:'lokkertje'},
+  {cat:'memes-internet', woord:'Touch grass', soort:'uitdrukking', pop:2,
+   betekenis:'Grappige opmerking: ga eens naar buiten, je zit te veel online. Je zegt het tegen iemand die te fanatiek reageert.',
+   voorbeeld:'Je maakt je al drie uur druk op dat forum. Touch grass.',
+   herkomst:'Engels, letterlijk “raak gras aan”.',
+   gewoon:'ga eens naar buiten'},
+  {cat:'memes-internet', woord:'Brainrot', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Online inhoud van lage kwaliteit die je hersenen zou verslappen, en het gevoel dat je daarvan krijgt. Oxford University Press koos “brain rot” in 2024 tot woord van het jaar.',
+   voorbeeld:'Ik keek twee uur filmpjes, mijn brein is helemaal brainrot.',
+   herkomst:'Engels “brain rot”, hersenverrotting.',
+   gewoon:'hersenloos tijdverdrijf'},
+  {cat:'memes-internet', woord:'NPC', soort:'afkorting', pop:2,
+   betekenis:'Letterlijk “non-player character”, een computerfiguurtje dat vaste zinnen herhaalt. Voor mensen: iemand die lijkt te doen wat iedereen doet, zonder eigen mening.',
+   voorbeeld:'Hij herhaalt gewoon wat iedereen zegt, echt een NPC.',
+   herkomst:'Uit de gamewereld: personages in een spel die niet door een speler worden bestuurd.',
+   gewoon:'meeloper'},
+  {cat:'memes-internet', woord:'Skibidi', soort:'uitroep', pop:2,
+   betekenis:'Een betekenisloos modewoord. Kinderen gebruiken het als grap, zonder echte betekenis.',
+   voorbeeld:'“Skibidi!” “Wat bedoel je?” “Niks, het is gewoon grappig.”',
+   herkomst:'Uit de YouTube-animatiereeks “Skibidi Toilet” (2023).',
+   gewoon:'onzinwoord'},
+
+  /* ---------- Reacties & uitroepen ---------- */
+  {cat:'reacties', woord:'No cap', soort:'uitdrukking', pop:3,
+   betekenis:'Zonder te liegen. “Cap” betekent leugen of overdrijving, dus “no cap” is: echt waar.',
+   voorbeeld:'Die pizza was de beste ooit, no cap.',
+   herkomst:'Amerikaanse straattaal, via sociale media wereldwijd verspreid.',
+   gewoon:'echt waar, zonder overdrijven'},
+  {cat:'reacties', woord:'Sus', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Verdacht of niet te vertrouwen. Populair geworden door de game Among Us.',
+   voorbeeld:'Waarom reageert hij niet? Beetje sus.',
+   herkomst:'Afkorting van het Engelse “suspicious”.',
+   gewoon:'verdacht, niet pluis'},
+  {cat:'reacties', woord:'Slay', soort:'werkwoord', pop:3,
+   betekenis:'Iets heel goed doen, er geweldig uitzien of indruk maken. Ook te gebruiken als uitroep om iemand te complimenteren.',
+   voorbeeld:'Je presentatie was perfect. Slay!',
+   herkomst:'Engels “to slay” (verslaan). Gebruikt als compliment in onder meer de Amerikaanse ballroomcultuur.',
+   gewoon:'geweldig gedaan'},
+  {cat:'reacties', woord:'Bruh', soort:'uitroep', pop:3,
+   betekenis:'Uitroep van ongeloof, teleurstelling of verbazing.',
+   voorbeeld:'Bruh, ik ben mijn sleutels alweer kwijt.',
+   herkomst:'Afgeleid van “bro”, broer.',
+   gewoon:'ach nee, serieus?'},
+  {cat:'reacties', woord:'Cringe', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Gênant, pijnlijk om te zien of te horen. Het gevoel dat je je schaamt voor iemand anders.',
+   voorbeeld:'Mijn oude foto’s van vroeger zijn zo cringe.',
+   herkomst:'Engels “to cringe”, ineenkrimpen van schaamte.',
+   gewoon:'gênant'},
+  {cat:'reacties', woord:'Vibe', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De sfeer of het gevoel dat iets of iemand uitstraalt.',
+   voorbeeld:'Dit café heeft echt een goede vibe.',
+   herkomst:'Engels, kort voor “vibrations”.',
+   gewoon:'sfeer'},
+  {cat:'reacties', woord:'Chill', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Rustig, ontspannen, prima. Als werkwoord: “chillen” is lekker niets doen.',
+   voorbeeld:'We gaan vanavond lekker chillen.',
+   herkomst:'Engels “to chill”, afkoelen.',
+   gewoon:'ontspannen'},
+  {cat:'reacties', woord:'Lit', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Geweldig, spannend of heel gezellig, vaak over een feest.',
+   voorbeeld:'Het feest gisteren was echt lit.',
+   herkomst:'Engels, uit de Amerikaanse straattaal.',
+   gewoon:'geweldig, supergezellig'},
+
+  /* ---------- Liefde & vriendschap ---------- */
+  {cat:'liefde-vriendschap', woord:'Ghosten', soort:'werkwoord', pop:3,
+   betekenis:'Plotseling alle contact verbreken zonder uitleg, bijvoorbeeld na het daten. Je verdwijnt zo stil als een geest.',
+   voorbeeld:'Na drie dates heeft hij me geghost.',
+   herkomst:'Engels “ghost”, geest.',
+   gewoon:'zonder woorden verdwijnen'},
+  {cat:'liefde-vriendschap', woord:'Rizz', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Charisma en flirtvaardigheid: hoe goed je iemand voor je kunt winnen. Oxford University Press koos “rizz” in 2023 tot woord van het jaar.',
+   voorbeeld:'Hij heeft veel rizz.',
+   herkomst:'Verkorting van het Engelse “charisma”.',
+   gewoon:'charme, flirtkunst'},
+  {cat:'liefde-vriendschap', woord:'Ick', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een plotselinge afkeer van iemand op wie je verliefd was, door iets kleins.',
+   voorbeeld:'Hij at pasta met een lepel en ik kreeg meteen de ick.',
+   herkomst:'Engels, een uitroep van afkeer.',
+   gewoon:'plotselinge afknapper'},
+  {cat:'liefde-vriendschap', woord:'Delulu', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Onrealistisch optimistisch: je gelooft dat iets gaat gebeuren terwijl dat niet erg waarschijnlijk is. Vaak grappig of liefdevol bedoeld.',
+   voorbeeld:'“Ik denk dat hij mij leuk vindt.” “Beetje delulu, hè.”',
+   herkomst:'Engels “delusional”, waanvoorstelling.',
+   gewoon:'wereldvreemd optimistisch'},
+  {cat:'liefde-vriendschap', woord:'Situationship', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iets tussen vriendschap en een relatie in, zonder duidelijke afspraken.',
+   voorbeeld:'We zijn niks officieel, het is meer een situationship.',
+   herkomst:'Engels, samengesteld uit “situation” en “relationship”.',
+   gewoon:'onduidelijke relatie'},
+  {cat:'liefde-vriendschap', woord:'Red flag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een waarschuwingssignaal in iemands gedrag dat je niet moet negeren.',
+   voorbeeld:'Hij praat slecht over al zijn exen. Dat is een red flag.',
+   herkomst:'Engels, letterlijk “rode vlag”.',
+   gewoon:'waarschuwingsteken'},
+  {cat:'liefde-vriendschap', woord:'Simpen', soort:'werkwoord', pop:1,
+   betekenis:'Te veel moeite doen voor iemand die je leuk vindt, zonder dat die persoon veel terugdoet.',
+   voorbeeld:'Hij zit al weken te simpen voor haar.',
+   herkomst:'Afgeleid van het Engelse “simp”.',
+   gewoon:'achter iemand aan hollen'},
+  {cat:'liefde-vriendschap', woord:'Crush', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand op wie je stiekem verliefd bent.',
+   voorbeeld:'Ze heeft een crush op de nieuwe jongen in de klas.',
+   herkomst:'Engels, letterlijk “verpletteren”.',
+   gewoon:'stille verliefdheid'}
+];
+/* ===================== einde data ===================== */
+
+const SOORTEN = ['zelfstandig naamwoord','werkwoord','bijvoeglijk naamwoord','uitroep','uitdrukking','afkorting'];
+const POP_LABEL = {1:'Af en toe',2:'Regelmatig',3:'Heel vaak'};
+const NPAL = 6;
+
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const slugify = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+/* elke categorie krijgt automatisch een kleur uit het palet, in de volgorde van CATEGORIEEN */
+const catBy = {};
+CATEGORIEEN.forEach((c,i)=>{ catBy[c.slug]=c; c.n = i%NPAL+1; });
+const seen = {};
+WOORDEN.forEach((w,i)=>{
+  let id = w.cat+'-'+slugify(w.woord);
+  if(seen[id]){ seen[id]++; id += '-'+seen[id]; } else seen[id]=1;
+  w.id = id; w.order = i;
+  if(!catBy[w.cat] && window.console) console.warn('Woord zonder geldige categorie:', w.woord, w.cat);
+});
+function cv(n){ return '--c:var(--p'+n+');--ci:var(--p'+n+'i);--cs:var(--p'+n+'s)'; }
+function catStyle(slug){ const c=catBy[slug]; return cv(c?c.n:1); }
+const INK_STYLE = '--c:var(--ink);--ci:var(--bg);--cs:var(--surface)';
+
+function allWords(){ return WOORDEN; }
+function findWord(id){ return WOORDEN.find(w=>w.id===id); }
+
+const app = $('#app');
+const state = {view:'home',cat:null,q:'',sort:'az',soorten:new Set(),pop:0,catFilter:'',open:new Set()};
+let pendingOpen = null, carryQ = null, lastKey = '', spotTimer = null;
+
+function resetFilters(){state.q='';state.soorten=new Set();state.pop=0;state.catFilter='';}
+
+/* ---------- navigatie ---------- */
+function buildNav(){
+  $('#nav').innerHTML =
+    '<a href="#start" data-nav="home" style="'+INK_STYLE+'">Start</a>'+
+    CATEGORIEEN.map(c=>'<a href="#cat-'+esc(c.slug)+'" data-nav="cat-'+esc(c.slug)+'" style="'+cv(c.n)+'">'+esc(c.naam)+'</a>').join('')+
+    '<a href="#alle" data-nav="all" style="'+INK_STYLE+'">Alle woorden</a>';
+}
+function markNav(r){
+  const key = r.view==='home'?'home':r.view==='all'?'all':'cat-'+r.cat;
+  $$('#nav a').forEach(a=>{ if(a.dataset.nav===key){ a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest',inline:'nearest'}); } else a.removeAttribute('aria-current'); });
+}
+function parseHash(){
+  const h = location.hash.replace(/^#/,'');
+  if(h==='alle') return {view:'all'};
+  if(h.indexOf('cat-')===0){const s=h.slice(4); if(catBy[s]) return {view:'cat',cat:s};}
+  return {view:'home'};
+}
+function goSearch(q){carryQ=q; if(location.hash==='#alle') renderRoute(); else location.hash='#alle';}
+function openWord(id){
+  const w=findWord(id); if(!w) return;
+  pendingOpen=id; state.open.add(id);
+  const target='#cat-'+w.cat;
+  if(!catBy[w.cat]){ return; }
+  if(location.hash===target) renderRoute(); else location.hash=target;
+}
+function randomWord(){ const ws=allWords().filter(w=>catBy[w.cat]); if(ws.length) openWord(ws[Math.floor(Math.random()*ws.length)].id); }
+
+function renderRoute(){
+  if(spotTimer){ clearInterval(spotTimer); spotTimer=null; }
+  const r = parseHash();
+  const key = r.view+':'+(r.cat||'');
+  const changed = key!==lastKey;
+  if(changed || pendingOpen || carryQ!==null) resetFilters();
+  if(changed){ state.open = new Set(pendingOpen?[pendingOpen]:[]); }
+  if(carryQ!==null){ state.q = carryQ; carryQ=null; }
+  lastKey = key;
+  state.view=r.view; state.cat=r.cat||null;
+  markNav(r);
+  if(r.view==='home') renderHome(); else renderListPage();
+  if(pendingOpen){
+    const id=pendingOpen; pendingOpen=null;
+    const el=document.getElementById('w-'+id);
+    if(el){ el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'}); el.classList.add('flash'); const b=$('.entry-btn',el); if(b) b.focus({preventScroll:true}); }
+  } else if(changed){
+    window.scrollTo(0,0);
+    const h=$('h1',app); if(h){h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});}
+  }
+}
+
+/* ---------- startpagina ---------- */
+function spotInner(w){
+  const c=catBy[w.cat];
+  return '<div class="spot-top"><span class="lab">Hoorde je dit al?</span>'+(c?'<span class="spot-cat">'+esc(c.naam)+'</span>':'')+'</div>'+
+    '<p class="spot-word">'+esc(w.woord)+'</p>'+
+    '<p class="spot-eq">betekent</p>'+
+    '<p class="spot-mean">'+esc(w.gewoon)+'</p>';
+}
+function initSpot(){
+  const el=$('#spot'); if(!el) return;
+  const pool = shuffle(WOORDEN.filter(w=>w.gewoon && catBy[w.cat]));
+  if(!pool.length){ el.hidden=true; return; }
+  const body=$('#spot-body'), open=$('#spot-open'), pauseBtn=$('#spot-pause');
+  let i=0, paused=false, hover=false;
+  function show(anim){
+    const w=pool[i%pool.length];
+    el.style.cssText = cv(catBy[w.cat].n);
+    body.innerHTML = spotInner(w);
+    open.dataset.open = w.id;
+    if(anim && !reduceMotion){ body.classList.remove('flip'); void body.offsetWidth; body.classList.add('flip'); }
+  }
+  show(false);
+  $('#spot-next').addEventListener('click',()=>{ i++; show(true); });
+  if(reduceMotion){ pauseBtn.remove(); return; }
+  pauseBtn.addEventListener('click',()=>{ paused=!paused; pauseBtn.setAttribute('aria-pressed',paused?'true':'false'); });
+  el.addEventListener('mouseenter',()=>{hover=true;});
+  el.addEventListener('mouseleave',()=>{hover=false;});
+  el.addEventListener('focusin',()=>{hover=true;});
+  el.addEventListener('focusout',()=>{hover=false;});
+  spotTimer = setInterval(()=>{ if(paused||hover||document.hidden) return; i++; show(true); },3800);
+}
+
+function renderHome(){
+  const words = allWords();
+  const tiles = CATEGORIEEN.map(c=>{
+    const ws = words.filter(w=>w.cat===c.slug);
+    const sample = ws.slice(0,3).map(w=>'<span class="tag">'+esc(w.woord)+'</span>').join('');
+    return '<a class="tile" href="#cat-'+esc(c.slug)+'" style="'+cv(c.n)+'"><span class="tile-letter" aria-hidden="true">'+esc(c.naam.charAt(0))+'</span>'+
+      '<span class="tile-count">'+ws.length+' woorden</span><h3>'+esc(c.naam)+'</h3><p>'+esc(c.omschrijving)+'</p>'+
+      '<span class="tile-words">'+sample+'</span></a>';
+  }).join('');
+  app.innerHTML =
+  '<section class="hero wrap">'+
+    '<div>'+
+     '<span class="lab">Woordenboek jongerentaal · '+words.length+' woorden</span>'+
+     '<h1>Hoorde je iets dat je <span class="hl">niet snapte?</span></h1>'+
+     '<p class="lead">Hier zoek je het op. Uitleg, voorbeelden en herkomst, voor iedereen die de kinderen of kleinkinderen wil begrijpen.</p>'+
+     '<form class="bigsearch" id="homesearch" role="search"><label class="sr" for="hq">Zoek een woord</label>'+
+       '<input id="hq" type="search" placeholder="Typ een woord, bijvoorbeeld cringe" autocomplete="off">'+
+       '<button class="btn" type="submit">Zoeken</button></form>'+
+     '<div class="try"><span class="lab">Probeer</span>'+
+       ['cringe','no cap','ghosten','rizz','wallah'].map(x=>'<button class="chip" type="button" data-search="'+esc(x)+'">'+esc(x)+'</button>').join('')+
+       '<button class="chip surprise" type="button" data-random>Verras me</button></div>'+
+    '</div>'+
+    '<div class="stage">'+
+     '<span class="shape s1" aria-hidden="true"></span><span class="shape s2" aria-hidden="true"></span><span class="shape s3" aria-hidden="true"></span>'+
+     '<div class="bubble young"><span class="who">Sam, 16</span>Die presentatie was echt <button class="w" type="button" data-open="reacties-cringe">cringe</button>, <button class="w" type="button" data-open="reacties-no-cap">no cap</button>.</div>'+
+     '<div class="bubble old"><span class="who">Opa</span>Wat zeg je nou? Ik snap er niks van.</div>'+
+     '<div class="spot" id="spot" role="group" aria-label="Woord in beeld">'+
+       '<div class="spot-body" id="spot-body"></div>'+
+       '<div class="spot-actions"><button class="btn ink small" id="spot-open" type="button" data-open="">Lees de uitleg</button>'+
+       '<button class="btn ghost small" id="spot-next" type="button">Volgend woord</button>'+
+       '<button class="btn ghost small" id="spot-pause" type="button" aria-pressed="false">Pauze</button></div>'+
+     '</div>'+
+    '</div>'+
+  '</section>'+
+  '<section class="section wrap"><h2 class="sec-title">Kies een categorie</h2><p class="sub">Elke categorie heeft een eigen kleur en een lijst met woorden. Klik op een woord voor betekenis, voorbeeld en herkomst.</p>'+
+    '<div class="tiles">'+tiles+'</div>'+
+    '<p><a class="btn ghost" href="#alle">Bekijk alle '+words.length+' woorden</a></p></section>'+
+  '<section class="section wrap"><h2 class="sec-title">Waarom verandert taal zo snel?</h2><div class="why">'+
+    '<div><h3>Veel leenwoorden uit het Engels</h3><p>Jongeren zien online dezelfde filmpjes, games en berichten als jongeren overal ter wereld. Daardoor nemen ze Engelse woorden snel over.</p></div>'+
+    '<div><h3>Subculturen worden gewoon</h3><p>Woorden uit gaming, hiphop en straattaal komen via TikTok en YouTube terecht bij een veel groter publiek.</p></div>'+
+    '<div><h3>Modewoorden komen en gaan</h3><p>Een woord kan in een paar maanden overal zijn en daarna weer verdwijnen. Dit woordenboek is dus een momentopname.</p></div>'+
+  '</div></section>';
+  $('#homesearch').addEventListener('submit',e=>{e.preventDefault(); goSearch($('#hq').value.trim());});
+  initSpot();
+}
+
+/* ---------- lijstpagina ---------- */
+function renderListPage(){
+  const isAll = state.view==='all';
+  const cat = isAll?null:catBy[state.cat];
+  const scope = isAll?allWords():allWords().filter(w=>w.cat===state.cat);
+  const soortenHere = SOORTEN.filter(s=>scope.some(w=>w.soort===s));
+  scope.forEach(w=>{ if(soortenHere.indexOf(w.soort)<0) soortenHere.push(w.soort); });
+  const title = isAll?'Alle woorden':cat.naam;
+  const desc = isAll?'Zoek door alle categorieën tegelijk.':cat.omschrijving;
+  const catOptions = CATEGORIEEN.map(c=>'<option value="'+esc(c.slug)+'">'+esc(c.naam)+'</option>').join('');
+
+  app.innerHTML =
+  '<div class="page" style="'+(isAll?INK_STYLE:cv(cat.n))+'">'+
+   '<section class="chead">'+
+     '<span class="shape sh1" aria-hidden="true"></span><span class="shape sh2" aria-hidden="true"></span><span class="shape sh3" aria-hidden="true"></span>'+
+     '<div class="wrap">'+
+      '<p class="crumbs"><a href="#start">Start</a> / '+esc(title)+'</p>'+
+      '<div class="chead-in"><div><h1>'+esc(title)+'</h1><p class="cdesc">'+esc(desc)+'</p></div>'+
+      '<div class="sticker" aria-hidden="true"><b>'+scope.length+'</b><span>woorden</span></div></div>'+
+     '</div>'+
+   '</section>'+
+   '<div class="wrap">'+
+    '<div class="toolpanel">'+
+     '<div class="tools">'+
+      '<div class="field search"><label class="lab" for="q">Zoeken</label><input class="input" id="q" type="search" placeholder="Zoek op woord, betekenis of voorbeeld" autocomplete="off"></div>'+
+      (isAll?'<div class="field"><label class="lab" for="catf">Categorie</label><select class="input" id="catf"><option value="">Alle categorieën</option>'+catOptions+'</select></div>':'')+
+      '<div class="field"><label class="lab" for="sort">Sorteren</label><select class="input" id="sort">'+
+         '<option value="az">A tot Z</option><option value="za">Z tot A</option><option value="pop">Meest gehoord eerst</option></select></div>'+
+      '<div class="field"><label class="lab" for="pop">Hoe vaak gehoord</label><select class="input" id="pop"><option value="0">Alles</option><option value="2">Regelmatig of vaker</option><option value="3">Alleen heel vaak</option></select></div>'+
+     '</div>'+
+     '<div class="chips" id="chips" role="group" aria-label="Filter op soort woord"><span class="lab">Soort</span>'+
+      soortenHere.map(s=>'<button type="button" class="chip" data-soort="'+esc(s)+'" aria-pressed="false">'+esc(s)+'</button>').join('')+'</div>'+
+     '<div class="bar"><span class="count" id="count" aria-live="polite"></span>'+
+      '<button class="btn ghost small" type="button" id="expand">Alles openen</button>'+
+      '<button class="btn ghost small" type="button" id="reset">Filters wissen</button></div>'+
+    '</div>'+
+    '<ul class="list" id="list"></ul>'+
+   '</div>'+
+  '</div>';
+
+  $('#sort').value = state.sort;
+  $('#q').value = state.q;
+  $('#pop').value = String(state.pop);
+  if(isAll) $('#catf').value = state.catFilter;
+  $$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed', state.soorten.has(b.dataset.soort)?'true':'false'));
+
+  $('#q').addEventListener('input',e=>{state.q=e.target.value; renderList();});
+  $('#sort').addEventListener('change',e=>{state.sort=e.target.value; renderList();});
+  $('#pop').addEventListener('change',e=>{state.pop=Number(e.target.value); renderList();});
+  if(isAll) $('#catf').addEventListener('change',e=>{state.catFilter=e.target.value; renderList();});
+  $('#chips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    const s=b.dataset.soort; if(state.soorten.has(s)) state.soorten.delete(s); else state.soorten.add(s);
+    b.setAttribute('aria-pressed', state.soorten.has(s)?'true':'false'); renderList();
+  });
+  $('#reset').addEventListener('click',()=>{resetFilters(); renderListPage(); });
+  $('#expand').addEventListener('click',()=>{
+    const items=$$('#list .entry'); if(!items.length) return;
+    const allOpen = items.every(li=>li.classList.contains('open'));
+    items.forEach(li=>setOpen(li,!allOpen));
+    $('#expand').textContent = allOpen?'Alles openen':'Alles sluiten';
+  });
+  $('#list').addEventListener('click',onListClick);
+  renderList();
+}
+
+function visibleWords(){
+  const isAll = state.view==='all';
+  let ws = allWords();
+  if(!isAll) ws = ws.filter(w=>w.cat===state.cat);
+  else if(state.catFilter) ws = ws.filter(w=>w.cat===state.catFilter);
+  const q = norm(state.q.trim());
+  if(q) ws = ws.filter(w=> norm([w.woord,w.betekenis,w.voorbeeld||'',w.gewoon||'',w.herkomst||''].join(' ')).indexOf(q)>=0 );
+  if(state.soorten.size) ws = ws.filter(w=>state.soorten.has(w.soort));
+  if(state.pop) ws = ws.filter(w=>w.pop>=state.pop);
+  const az=(a,b)=>a.woord.localeCompare(b.woord,'nl',{sensitivity:'base'});
+  const sorters={ az:az, za:(a,b)=>az(b,a), pop:(a,b)=>(b.pop-a.pop)||az(a,b) };
+  return ws.sort(sorters[state.sort]||az);
+}
+
+function hl(text,q){
+  q=q.trim(); if(!q) return esc(text);
+  const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  return String(text).split(re).map((p,i)=> i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+}
+
+function entryHtml(w,showCat){
+  const open = state.open.has(w.id);
+  const teaser = w.gewoon ? w.gewoon : (w.betekenis.length>90 ? w.betekenis.slice(0,88)+'…' : w.betekenis);
+  const dots = [1,2,3].map(n=>'<i class="'+(n<=w.pop?'on':'')+'"></i>').join('');
+  const label = POP_LABEL[w.pop]||POP_LABEL[2];
+  const c = catBy[w.cat];
+  const initial = String(w.woord||'?').trim().charAt(0).toUpperCase();
+  let panel = '<div class="f wide"><h3>Betekenis</h3><p class="big">'+hl(w.betekenis,state.q)+'</p></div>';
+  if(w.voorbeeld) panel += '<div class="f"><h3>Zo gebruik je het</h3><p class="ex">'+hl(w.voorbeeld,state.q)+'</p></div>';
+  if(w.gewoon) panel += '<div class="f"><h3>In gewoon Nederlands</h3><p class="gw">'+esc(w.gewoon)+'</p></div>';
+  if(w.herkomst) panel += '<div class="f"><h3>Herkomst</h3><p>'+esc(w.herkomst)+'</p></div>';
+  panel += '<div class="f"><h3>Hoe vaak hoor je het?</h3><p>'+esc(label)+'</p></div>';
+  if(showCat && c) panel += '<div class="f"><h3>Categorie</h3><p><a href="#cat-'+esc(c.slug)+'">'+esc(c.naam)+'</a></p></div>';
+  return '<li class="entry'+(open?' open':'')+'" id="w-'+esc(w.id)+'" data-id="'+esc(w.id)+'" style="'+catStyle(w.cat)+'">'+
+    '<h2><button class="entry-btn" type="button" aria-expanded="'+(open?'true':'false')+'" aria-controls="p-'+esc(w.id)+'">'+
+      '<span class="ebadge" aria-hidden="true">'+esc(initial)+'</span>'+
+      '<span class="wordblock"><span class="entry-word">'+hl(w.woord,state.q)+'</span>'+
+        '<span class="entry-soort"><span>'+esc(w.soort)+'</span>'+(showCat&&c?'<span class="badge">'+esc(c.naam)+'</span>':'')+'</span></span>'+
+      '<span class="teaser"><b>Gewoon gezegd</b>'+esc(teaser)+'</span>'+
+      '<span class="pop" role="img" aria-label="Hoe vaak je het hoort: '+esc(label)+'">'+dots+'</span>'+
+      '<span class="tog" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>'+
+    '</button></h2>'+
+    '<div class="panel" id="p-'+esc(w.id)+'" role="region" aria-label="Uitleg bij '+esc(w.woord)+'"'+(open?'':' inert')+'><div><div class="panel-in">'+panel+'</div></div></div>'+
+  '</li>';
+}
+
+function renderList(){
+  const list=$('#list'); if(!list) return;
+  const ws=visibleWords();
+  const showCat = state.view==='all';
+  const total = (state.view==='all'?allWords():allWords().filter(w=>w.cat===state.cat)).length;
+  const grp = (state.sort==='az'||state.sort==='za');
+  let html='', last='';
+  ws.forEach(w=>{
+    if(grp){
+      const L = norm(w.woord).replace(/[^a-z0-9]/g,'').charAt(0).toUpperCase() || '#';
+      if(L!==last){ html += '<li class="letter" aria-hidden="true">'+esc(L)+'</li>'; last=L; }
+    }
+    html += entryHtml(w,showCat);
+  });
+  list.innerHTML = html;
+  $('#count').textContent = ws.length+' van '+total+' woorden';
+  if(!ws.length){
+    const q=state.q.trim();
+    list.innerHTML = '<li class="empty"><b>?</b>'+(q?'Niets gevonden voor “'+esc(q)+'”.':'Geen woorden met deze filters.')+' Probeer een ander woord of wis de filters.</li>';
+  }
+  const exp=$('#expand'); if(exp){ const items=$$('#list .entry'); exp.textContent = items.length && items.every(li=>li.classList.contains('open'))?'Alles sluiten':'Alles openen'; }
+}
+
+function setOpen(li,open){
+  li.classList.toggle('open',open);
+  const id=li.dataset.id;
+  if(open) state.open.add(id); else state.open.delete(id);
+  const b=$('.entry-btn',li); b.setAttribute('aria-expanded',open?'true':'false');
+  const p=$('.panel',li); if(open) p.removeAttribute('inert'); else p.setAttribute('inert','');
+}
+
+function onListClick(e){
+  const btn=e.target.closest('.entry-btn');
+  if(btn){ const li=btn.closest('.entry'); setOpen(li,!li.classList.contains('open')); const items=$$('#list .entry'); $('#expand').textContent=items.every(x=>x.classList.contains('open'))?'Alles sluiten':'Alles openen'; }
+}
+
+/* ---------- gedeelde klikken, thema en tekstgrootte ---------- */
+app.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){ if(o.dataset.open) openWord(o.dataset.open); return; }
+  const s=e.target.closest('[data-search]'); if(s){ goSearch(s.dataset.search); return; }
+  if(e.target.closest('[data-random]')) randomWord();
+});
+function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+const root=document.documentElement;
+const savedTheme=storeGet('wat-zei-je-thema'); if(savedTheme==='dark') root.setAttribute('data-theme','dark');
+if(storeGet('wat-zei-je-groot')==='1'){ root.setAttribute('data-size','l'); $('#size').setAttribute('aria-pressed','true'); }
+$('#theme').addEventListener('click',()=>{
+  const next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme',next); storeSet('wat-zei-je-thema',next);
+});
+$('#size').addEventListener('click',()=>{
+  const big=root.getAttribute('data-size')==='l';
+  if(big) root.removeAttribute('data-size'); else root.setAttribute('data-size','l');
+  $('#size').setAttribute('aria-pressed',big?'false':'true'); storeSet('wat-zei-je-groot',big?'0':'1');
+});
+
+buildNav();
+window.addEventListener('hashchange',renderRoute);
+renderRoute();
+})();
+</script>
+
+</body></html>
