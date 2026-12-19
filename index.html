@@ -1,0 +1,2497 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Wat zei je?</title>
+<meta name="claude:search" content="Een kleurrijk Nederlands woordenboek voor jongerentaal. Je zoekt, sorteert en filtert woorden uit categorieën als sociale media, straattaal en gaming en klapt een woord uit voor betekenis, voorbeeld en herkomst. Met een draaiende woordkaart en stickerachtige kaarten. Bedoeld voor ouderen die jongerentaal niet snappen. Lijkt op een slang-woordenboek of Urban Dictionary in het Nederlands.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* LAYOUT: zwevende pil-kop. Startpagina = grote kop met een draaiende woordkaart en schommelende chatbellen, een schuine lopende woordenband,
+   een verspringend tegelraster en een woord van de dag. Categoriepagina = kleurblok in de kleur van de categorie met een overlappend
+   zoekpaneel en losse stickerkaarten per woord. Elke categorie krijgt automatisch een kleur uit het palet p1 tot p6. */
+:root{
+  --bg:#FAF8FF; --surface:#FFFFFF; --ink:#17143F; --muted:#5C5887; --line:#E3DEF7;
+  --edge:#17143F; --hard:#17143F; --focus:#17143F; --link:#5A2FD6; --mark:#FFE07A;
+  --p1:#7A52F4; --p1i:#FFFFFF; --p1s:#E9E2FF;
+  --p2:#FF7352; --p2i:#17143F; --p2s:#FFE3DA;
+  --p3:#22C3A3; --p3i:#17143F; --p3s:#D3F6EE;
+  --p4:#4AA8F5; --p4i:#17143F; --p4s:#DAEDFF;
+  --p5:#F76BAA; --p5i:#17143F; --p5s:#FFE0EE;
+  --p6:#FFC83D; --p6i:#17143F; --p6s:#FFF0C2;
+  --f-display:'Unbounded','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#110F2B; --surface:#1B1840; --ink:#F2EFFF; --muted:#B5B0DD; --line:#34306A;
+  --edge:#8E86E6; --hard:#05041A; --focus:#FFFFFF; --link:#BBA8FF; --mark:#6B5B14;
+  --p1:#9A80FF; --p1i:#120B35; --p1s:#2C2563;
+  --p2:#FF8D6E; --p2i:#140E33; --p2s:#4A2A28;
+  --p3:#35D4B5; --p3i:#140E33; --p3s:#123F3B;
+  --p4:#66BBFF; --p4i:#140E33; --p4s:#1B3659;
+  --p5:#FF86BC; --p5i:#140E33; --p5s:#47223D;
+  --p6:#FFD25E; --p6i:#140E33; --p6s:#463D16;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{font-size:100%}
+html[data-size="l"]{font-size:120%}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--f-body);-webkit-text-size-adjust:100%;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+main{overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1[tabindex="-1"]:focus{outline:none}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.spot :focus-visible,.chead :focus-visible{outline-color:var(--ci)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:72rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lab{font:500 .74rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+
+.btn{border:2px solid var(--edge);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;background:var(--p1);color:var(--p1i);box-shadow:3px 3px 0 var(--hard);transition:transform .12s ease,box-shadow .12s ease;display:inline-flex;gap:.4rem;align-items:center;text-decoration:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--hard)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hard)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn.small{padding:.38rem .9rem;font-size:.92rem}
+.btn[aria-pressed="true"]{background:var(--p6);color:var(--p6i)}
+.input,select.input{width:100%;background:var(--surface);border:2px solid var(--edge);border-radius:12px;padding:.55rem .8rem;min-height:2.9rem}
+.input:focus-visible{border-color:var(--p1)}
+.chip{border:2px solid var(--edge);background:var(--surface);color:var(--ink);padding:.28rem .85rem;border-radius:999px;cursor:pointer;font-size:.95rem;font-weight:500;transition:transform .12s ease,background-color .12s ease}
+.chip:hover{transform:translateY(-2px) rotate(-2deg);background:var(--p6);color:var(--p6i)}
+.chip[aria-pressed="true"]{background:var(--c,var(--ink));color:var(--ci,var(--bg))}
+
+.site-head{position:sticky;top:calc(env(safe-area-inset-top,0px) + .6rem);z-index:20;margin-top:.6rem}
+.head-pill{display:flex;align-items:center;gap:.4rem .9rem;flex-wrap:wrap;background:var(--surface);border:2px solid var(--edge);border-radius:30px;padding:.45rem .55rem .45rem 1rem;box-shadow:4px 4px 0 var(--hard)}
+.brand{display:flex;align-items:center;gap:.5rem;font:800 1.15rem var(--f-display);letter-spacing:-.04em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:2rem;height:2rem;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover svg{transform:rotate(-14deg) scale(1.12)}
+.nav{display:flex;gap:.25rem;overflow-x:auto;flex:1 1 20rem;min-width:0;scrollbar-width:none;padding:.2rem .2rem .2rem 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:.32rem .8rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;border:2px solid transparent}
+.nav a:hover{background:var(--c);color:var(--ci);border-color:var(--edge)}
+.nav a[aria-current="page"]{background:var(--c);color:var(--ci);border-color:var(--edge);font-weight:700}
+.head-tools{display:flex;gap:.4rem;margin-left:auto}
+.iconbtn{border:2px solid var(--edge);background:var(--surface);border-radius:999px;min-width:2.5rem;height:2.5rem;padding:0 .7rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.2rem;font-weight:700}
+.iconbtn:hover{background:var(--p6);color:var(--p6i)}
+.iconbtn[aria-pressed="true"]{background:var(--p3);color:var(--p3i)}
+.iconbtn svg{width:1.1rem;height:1.1rem}
+@media (max-width:860px){.nav{order:3;flex-basis:100%}.head-pill{padding-left:.9rem}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:2rem 3rem;align-items:center;padding-block:3rem 2.5rem}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:2rem 1.5rem}}
+.hero h1{font:800 clamp(2rem,5.2vw,3.6rem)/1.08 var(--f-display);letter-spacing:-.045em;margin-top:.8rem}
+.hl{background:linear-gradient(transparent 62%,var(--mark) 62% 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:mark .9s .5s ease-out backwards}
+@keyframes mark{from{background-size:0% 100%}}
+.lead{margin-top:1.1rem;font-size:1.2rem;color:var(--muted);max-width:34rem}
+.bigsearch{display:flex;gap:.4rem;margin-top:1.6rem;background:var(--surface);border:2px solid var(--edge);border-radius:999px;padding:.35rem;max-width:34rem;box-shadow:5px 5px 0 var(--hard)}
+.bigsearch input{flex:1;min-width:0;border:0;background:transparent;padding:.5rem 1rem;outline:none}
+.bigsearch:focus-within{border-color:var(--p1);box-shadow:5px 5px 0 var(--p1)}
+.try{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem;align-items:center}
+.try .lab{margin-right:.25rem}
+.chip.surprise{background:var(--p5);color:var(--p5i)}
+
+.stage{position:relative;display:flex;flex-direction:column;padding:1rem .5rem 1rem 0}
+.shape{position:absolute;pointer-events:none;animation:drift 7s ease-in-out infinite}
+.shape.s1{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--p3);border:2px solid var(--edge);right:-.4rem;top:-.6rem}
+.shape.s2{width:3.4rem;height:3.4rem;background:var(--p5);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:-.8rem;bottom:1rem;animation-duration:9s;animation-delay:-3s}
+.shape.s3{width:2.4rem;height:2.4rem;border-radius:50%;border:6px solid var(--p4);right:2rem;bottom:-.4rem;animation-duration:8s;animation-delay:-1.5s}
+@keyframes drift{0%,100%{translate:0 0;rotate:0deg}50%{translate:8px -14px;rotate:14deg}}
+.bubble{position:relative;z-index:2;max-width:86%;padding:.75rem 1rem;border:2px solid var(--edge);border-radius:20px;box-shadow:3px 3px 0 var(--hard);animation:bob 5s ease-in-out infinite}
+.bubble .who{display:block;font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:.15rem}
+.bubble.young{align-self:flex-start;background:var(--p3);color:var(--p3i);border-bottom-left-radius:4px;rotate:-1.5deg}
+.bubble.old{align-self:flex-end;background:var(--p2);color:var(--p2i);border-bottom-right-radius:4px;rotate:1.5deg;margin-top:.9rem;animation-delay:-2.2s;animation-duration:6s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.w{border:0;background:none;padding:0;cursor:pointer;font-weight:700;color:inherit;text-decoration:underline wavy;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.w:hover{background:rgba(255,255,255,.45)}
+
+.spot{position:relative;z-index:1;margin-top:-1.1rem;padding:2.1rem 1.4rem 1.3rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:28px;box-shadow:7px 7px 0 var(--hard);rotate:-2deg;transition:background-color .45s ease,color .45s ease}
+.spot .lab{color:inherit;opacity:.75}
+.spot-body{perspective:700px;min-height:11.5rem}
+.spot-body.flip{animation:flipin .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes flipin{from{transform:rotateX(-75deg) translateY(12px);opacity:0}}
+.spot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;align-items:center}
+.spot-cat{font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:.05rem .6rem}
+.spot-word{font:800 clamp(2.2rem,6vw,3.5rem)/1.02 var(--f-display);letter-spacing:-.04em;margin-top:.9rem;overflow-wrap:anywhere}
+.spot-eq{margin-top:.7rem;font:500 .8rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.spot-mean{font:700 clamp(1.3rem,3vw,1.7rem)/1.25 var(--f-body);margin-top:.15rem}
+.spot-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+
+.section{padding-block:2.25rem}
+.sec-title{font:800 clamp(1.7rem,4vw,2.5rem)/1.1 var(--f-display);letter-spacing:-.04em}
+.sub{margin-top:.5rem;color:var(--muted);max-width:40rem}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:1.8rem;padding-bottom:2.5rem}
+@media (max-width:899px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px){.tile:nth-child(3n+2){margin-top:1.75rem;margin-bottom:-1.75rem}}
+.tile{position:relative;display:flex;flex-direction:column;gap:.55rem;min-height:15rem;padding:1.3rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:26px;box-shadow:5px 5px 0 var(--hard);text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
+.tile:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:9px 9px 0 var(--hard)}
+.tile:nth-child(even):hover{rotate:0deg;transform:translateY(-6px) rotate(1.2deg)}
+.tile-letter{position:absolute;right:-.5rem;bottom:-2.6rem;font:800 11rem/1 var(--f-display);opacity:.14;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tile:hover .tile-letter{transform:rotate(-10deg) scale(1.08)}
+.tile-count{font:500 .76rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:.05rem .65rem;align-self:flex-start}
+.tile h3{font:800 1.5rem/1.1 var(--f-display);letter-spacing:-.04em}
+.tile p{font-size:.98rem;max-width:17rem}
+.tile-words{margin-top:auto;display:flex;flex-wrap:wrap;gap:.35rem;position:relative}
+.tag{font-size:.84rem;font-weight:500;background:color-mix(in srgb,var(--ci) 14%,transparent);border:1.5px solid color-mix(in srgb,var(--ci) 40%,transparent);border-radius:999px;padding:.06rem .6rem}
+
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.4rem;margin-top:1.6rem}
+.why>div{background:var(--cs);border:2px solid var(--edge);border-radius:22px;padding:1.3rem;transition:rotate .25s ease}
+.why>div:nth-child(1){--cs:var(--p4s);rotate:-1deg}
+.why>div:nth-child(2){--cs:var(--p5s);rotate:.8deg}
+.why>div:nth-child(3){--cs:var(--p3s);rotate:-.6deg}
+.why>div:hover{rotate:0deg}
+.why h3{font:700 1.05rem/1.25 var(--f-display);letter-spacing:-.03em;margin-bottom:.45rem}
+.why p{color:var(--muted)}
+
+.foot{margin-top:3.5rem;background:var(--p1);color:var(--p1i);border-radius:36px 36px 0 0;border:2px solid var(--edge);border-bottom:0}
+.foot-in{padding-block:2.4rem 2.2rem;display:grid;gap:.8rem}
+.foot-mark{font:800 clamp(2.4rem,9vw,5rem)/1 var(--f-display);letter-spacing:-.06em}
+.foot p:last-child{max-width:36rem;opacity:.9}
+
+.chead{position:relative;background:var(--c);color:var(--ci);border-bottom:2px solid var(--edge);border-radius:0 0 40px 40px;padding-block:2rem 4.2rem;margin-top:-4.2rem;padding-top:6.4rem;overflow:hidden}
+.chead .shape{background:var(--ci);opacity:.13;border:0}
+.chead .sh1{width:9rem;height:9rem;border-radius:50%;right:12%;top:30%;clip-path:none}
+.chead .sh2{width:5rem;height:5rem;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:46%;bottom:14%;border-radius:0;animation-duration:9s;animation-delay:-2s}
+.chead .sh3{width:3rem;height:3rem;border-radius:50%;background:none;border:7px solid var(--ci);left:6%;top:48%;animation-duration:8s;animation-delay:-4s}
+.crumbs{font-size:.95rem;opacity:.85}
+.crumbs a{color:inherit}
+.chead-in{position:relative;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between;margin-top:.8rem}
+.chead h1{font:800 clamp(2.2rem,7vw,4.6rem)/1.02 var(--f-display);letter-spacing:-.05em;max-width:46rem}
+.cdesc{margin-top:.8rem;max-width:36rem;font-size:1.1rem}
+.sticker{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:6.8rem;height:6.8rem;border-radius:50%;background:var(--surface);color:var(--ink);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--hard);rotate:-9deg}
+.sticker b{font:800 2.2rem/1 var(--f-display);letter-spacing:-.05em}
+.sticker span{font:500 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+
+.toolpanel{position:relative;z-index:2;margin-top:-2.4rem;background:var(--surface);border:2px solid var(--edge);border-radius:24px;padding:1.1rem 1.2rem 1.2rem;box-shadow:6px 6px 0 var(--hard)}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field.search{flex:1 1 16rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:1rem;padding-top:.9rem;border-top:2px dashed var(--line)}
+.bar .count{font:500 .85rem var(--f-mono);color:var(--muted);margin-right:auto}
+
+.list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
+.letter{font:800 clamp(2.4rem,6vw,3.6rem)/1 var(--f-display);letter-spacing:-.04em;color:var(--c);-webkit-text-stroke:2px var(--edge);paint-order:stroke fill;margin-top:.9rem;padding-left:.4rem}
+.entry{background:var(--surface);border:2px solid var(--edge);border-radius:22px;box-shadow:4px 4px 0 var(--hard);transition:transform .18s ease,box-shadow .18s ease,background-color .25s ease}
+.entry:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hard)}
+.entry.open{background:var(--cs)}
+.entry.flash{animation:flash 1.5s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--c),4px 4px 0 var(--hard)}30%{box-shadow:0 0 0 9px var(--c),4px 4px 0 var(--hard)}100%{box-shadow:0 0 0 0 transparent,4px 4px 0 var(--hard)}}
+.entry h2{font-size:inherit;letter-spacing:0;margin:0}
+.entry-btn{width:100%;display:grid;grid-template-columns:3.1rem minmax(8rem,15rem) minmax(0,1fr) auto 2.5rem;grid-template-areas:"badge word teaser pop tog";gap:.25rem 1rem;align-items:center;text-align:left;background:none;border:0;padding:.85rem 1rem;cursor:pointer;border-radius:20px}
+.ebadge{grid-area:badge;display:grid;place-items:center;width:3.1rem;height:3.1rem;background:var(--c);color:var(--ci);border:2px solid var(--edge);border-radius:15px;font:800 1.4rem var(--f-display)}
+.wordblock{grid-area:word;min-width:0}
+.entry-word{display:block;font:700 1.3rem/1.15 var(--f-display);letter-spacing:-.04em;overflow-wrap:anywhere}
+.entry-soort{display:flex;flex-wrap:wrap;gap:.25rem .5rem;font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.badge{background:var(--c);color:var(--ci);border-radius:6px;padding:0 .4rem}
+.teaser{grid-area:teaser;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.teaser b{font:500 .72rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;display:block}
+.pop{grid-area:pop;display:inline-flex;gap:4px}
+.pop i{width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--edge);display:block}
+.pop i.on{background:var(--c)}
+.tog{grid-area:tog;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--c);color:var(--ci);border:2px solid var(--edge);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.tog svg{width:1.1rem;height:1.1rem}
+.entry.open .tog{transform:rotate(135deg)}
+@media (max-width:700px){
+  .entry-btn{grid-template-columns:3.1rem minmax(0,1fr) auto 2.5rem;grid-template-areas:"badge word pop tog" "teaser teaser teaser teaser";padding:.8rem}
+}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.entry.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden;min-height:0}
+.panel-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem 2rem;padding:.3rem 1.2rem 1.5rem}
+.f h3{font:500 .74rem var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.f.wide{grid-column:1/-1}
+.f .big{font-size:1.25rem;line-height:1.45;max-width:46rem}
+.ex{display:inline-block;background:var(--c);color:var(--ci);border:2px solid var(--edge);padding:.6rem 1rem;border-radius:18px 18px 18px 4px;max-width:100%;overflow-wrap:anywhere;font-weight:500}
+.gw{display:inline-block;border:2px dashed var(--edge);border-radius:12px;padding:.35rem .8rem;background:var(--surface);rotate:-1.2deg;font-weight:700}
+.entry.open .f{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.entry.open .f:nth-child(2){animation-delay:.06s}
+.entry.open .f:nth-child(3){animation-delay:.12s}
+.entry.open .f:nth-child(4){animation-delay:.18s}
+.entry.open .f:nth-child(5){animation-delay:.24s}
+.entry.open .f:nth-child(6){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.95)}}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 .1em}
+.empty{padding:2.2rem 1.2rem;border:2px dashed var(--edge);border-radius:22px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty b{display:block;font:800 3rem/1 var(--f-display);color:var(--ink);margin-bottom:.5rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-pill">
+      <a class="brand" href="#start" aria-label="Wat zei je? Naar de startpagina">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H14l-7 7v-7H8a4 4 0 0 1-4-4z" fill="var(--p5)" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/><text x="16" y="17" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="13" fill="var(--p5i)">?</text></svg>
+        Wat zei je?
+      </a>
+      <nav class="nav" id="nav" aria-label="Categorieën"></nav>
+      <div class="head-tools">
+        <button class="iconbtn" id="size" type="button" aria-label="Tekst groter of kleiner maken" aria-pressed="false" title="Tekstgrootte">A<span aria-hidden="true">+</span></button>
+        <button class="iconbtn" id="theme" type="button" aria-label="Wissel tussen licht en donker" title="Licht of donker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-mark">Wat zei je?</p>
+    <p>Gemaakt voor een opdracht over de invloed van sociale media op het taalgebruik van jongeren.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   DATA — HIER VOEG JE ZELF WOORDEN EN CATEGORIEËN TOE
+   Categorie toevoegen: kopieer een regel in CATEGORIEEN (slug = kleine letters, cijfers en streepjes).
+   Woord toevoegen: kopieer een blok in WOORDEN en pas de velden aan. 'cat' is de slug van de categorie.
+   pop: 1 = af en toe, 2 = regelmatig, 3 = heel vaak.
+   De kleur van een categorie volgt automatisch de volgorde in CATEGORIEEN (6 kleuren, daarna begint het palet opnieuw).
+   ===================================================================== */
+const CATEGORIEEN = [
+  {slug:'sociale-media', naam:'Sociale media', omschrijving:'Woorden van Instagram, TikTok, YouTube en uit groepsapps.'},
+  {slug:'straattaal', naam:'Straattaal', omschrijving:'Woorden uit de stad, vaak met Arabische, Surinaamse en Engelse invloed.'},
+  {slug:'gaming', naam:'Gaming', omschrijving:'Taal van spelers: van beginners tot kampioenen.'},
+  {slug:'memes-internet', naam:'Memes & internet', omschrijving:'Internetgrappen, trends en online gedrag.'},
+  {slug:'reacties', naam:'Reacties & uitroepen', omschrijving:'Korte woorden om te reageren, te complimenteren of te twijfelen.'},
+  {slug:'liefde-vriendschap', naam:'Liefde & vriendschap', omschrijving:'Daten, verliefd zijn en contact verbreken in jongerentaal.'}
+];
+
+const WOORDEN = [
+  /* ---------- Sociale media ---------- */
+  {cat:'sociale-media', woord:'Viral gaan', soort:'uitdrukking', pop:3,
+   betekenis:'Een bericht, foto of filmpje dat in korte tijd door enorm veel mensen wordt bekeken en gedeeld.',
+   voorbeeld:'Haar dansvideo is gisteren viral gegaan, al een miljoen views!',
+   herkomst:'Engels “viral”, afgeleid van “virus”: het verspreidt zich als een besmetting.',
+   gewoon:'razendsnel bekend worden'},
+  {cat:'sociale-media', woord:'Influencer', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand met een groot online publiek die geld verdient door producten aan te prijzen of zijn of haar leven te delen.',
+   voorbeeld:'Ze is influencer en krijgt gratis kleding van merken.',
+   herkomst:'Engels “to influence”, beïnvloeden.',
+   gewoon:'online beroemdheid die volgers beïnvloedt'},
+  {cat:'sociale-media', woord:'Doomscrollen', soort:'werkwoord', pop:2,
+   betekenis:'Urenlang door negatief nieuws of sombere berichten blijven scrollen, ook al word je er onrustig van.',
+   voorbeeld:'Ik lag tot twee uur ’s nachts te doomscrollen.',
+   herkomst:'Engels “doom” (onheil) plus “scrollen”.',
+   gewoon:'onrustig door slecht nieuws blijven bladeren'},
+  {cat:'sociale-media', woord:'FOMO', soort:'afkorting', pop:3,
+   betekenis:'De angst om iets leuks te missen. Je ziet op sociale media wat anderen doen en voelt je buitengesloten of onder druk gezet om mee te doen.',
+   voorbeeld:'Ik ga toch maar naar dat feest, ik heb zoveel FOMO.',
+   herkomst:'Engels “fear of missing out”. Uitspraak: foh-moh.',
+   gewoon:'bang zijn iets te missen'},
+  {cat:'sociale-media', woord:'Stannen', soort:'werkwoord', pop:2,
+   betekenis:'Een heel fanatieke fan zijn van een artiest, serie of bekend persoon.',
+   voorbeeld:'Mijn zus stant al jaren dezelfde zangeres.',
+   herkomst:'Naar het nummer “Stan” van Eminem (2000), over een obsessieve fan.',
+   gewoon:'een grote fan zijn'},
+  {cat:'sociale-media', woord:'Sliden', soort:'werkwoord', pop:2,
+   betekenis:'Ongevraagd een privébericht sturen, meestal om te flirten. “In iemands DM’s sliden”. DM staat voor “direct message”.',
+   voorbeeld:'Hij probeerde in haar DM’s te sliden nadat ze een story had geplaatst.',
+   herkomst:'Engels “to slide into someone’s DMs”.',
+   gewoon:'iemand privé benaderen'},
+  {cat:'sociale-media', woord:'POV', soort:'afkorting', pop:3,
+   betekenis:'Point of view, oftewel “vanuit mijn ogen”. Op sociale media begin je er een filmpje of bericht mee waarin je een situatie laat zien alsof de kijker er zelf middenin zit.',
+   voorbeeld:'POV: je komt thuis en je moeder heeft pannenkoeken gebakken.',
+   herkomst:'Engels “point of view”, gezichtspunt.',
+   gewoon:'vanuit het oogpunt van'},
+  {cat:'sociale-media', woord:'FYP', soort:'afkorting', pop:3,
+   betekenis:'“For You Page”: de persoonlijke hoofdpagina van TikTok met filmpjes die de app voor jou uitkiest. Ook een hashtag die mensen gebruiken in de hoop dat hun filmpje bij veel mensen op die pagina komt.',
+   voorbeeld:'Mijn filmpje stond ineens op de FYP van half Nederland.',
+   herkomst:'Engels “for you page”, van TikTok.',
+   gewoon:'de pagina met aanbevolen filmpjes'},
+  {cat:'sociale-media', woord:'DM', soort:'afkorting', pop:3,
+   betekenis:'Direct message: een privébericht dat je naar één persoon of een kleine groep stuurt in een app als Instagram of TikTok. Andere mensen zien het niet.',
+   voorbeeld:'Stuur me even een DM, dan geef ik je het adres.',
+   herkomst:'Engels “direct message”.',
+   gewoon:'privébericht'},
+  {cat:'sociale-media', woord:'PM', soort:'afkorting', pop:2,
+   betekenis:'Private message: een privébericht, net als een DM. Wordt minder gebruikt dan DM en kom je vooral tegen op forums en in games.',
+   voorbeeld:'Ik heb je een PM gestuurd.',
+   herkomst:'Engels “private message”.',
+   gewoon:'privébericht'},
+  {cat:'sociale-media', woord:'Story', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een foto of filmpje op Instagram, Snapchat of TikTok dat na 24 uur verdwijnt. Je deelt er korte momenten van je dag mee.',
+   voorbeeld:'Ik zette gisteren een story van het concert.',
+   herkomst:'Engels “story”, verhaal. Snapchat bedacht het idee, Instagram nam het later over.',
+   gewoon:'tijdelijk verhaaltje in beeld'},
+  {cat:'sociale-media', woord:'Reel', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een kort, verticaal filmpje op Instagram, vaak met muziek, dat je met een groot publiek kunt delen.',
+   voorbeeld:'Heb je die reel van die hond al gezien?',
+   herkomst:'Engels “reel”, filmrol.',
+   gewoon:'kort filmpje'},
+  {cat:'sociale-media', woord:'Trending', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Op dit moment heel veel besproken of bekeken. Een onderwerp, liedje of filmpje dat trending is, zie je overal op sociale media.',
+   voorbeeld:'Dat dansje is al een week trending.',
+   herkomst:'Engels “to trend”, een richting opgaan of in de mode zijn.',
+   gewoon:'populair op dit moment'},
+  {cat:'sociale-media', woord:'Random', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Willekeurig of onverwacht, soms ook gek of zonder reden. Je zegt het over iets dat zomaar gebeurt of nergens op slaat.',
+   voorbeeld:'Het was echt random, ineens belde hij me.',
+   herkomst:'Engels “random”, willekeurig.',
+   gewoon:'willekeurig, onverwacht'},
+  {cat:'sociale-media', woord:'Spam', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Ongewenste berichten, reacties of reclame die in grote aantallen worden verstuurd. Als werkwoord: iemand overspoelen met berichten.',
+   voorbeeld:'Mijn inbox zit vol spam.',
+   herkomst:'Naar een sketch van Monty Python waarin het woord “spam” steeds wordt herhaald.',
+   gewoon:'ongewenste berichten'},
+  {cat:'sociale-media', woord:'Unfollowen', soort:'werkwoord', pop:3,
+   betekenis:'Iemand niet meer volgen op sociale media, zodat je zijn of haar berichten niet meer ziet.',
+   voorbeeld:'Na die opmerking heb ik haar meteen geünfollowd.',
+   herkomst:'Engels “unfollow”.',
+   gewoon:'niet meer volgen'},
+  {cat:'sociale-media', woord:'Volgen', soort:'werkwoord', pop:3,
+   betekenis:'Je abonneren op het account van iemand, zodat je alles wat die persoon plaatst in je eigen overzicht ziet. Ook “followen”.',
+   voorbeeld:'Volg je mij al op Instagram?',
+   herkomst:'Nederlands woord met een nieuwe betekenis, naar het Engelse “to follow”.',
+   gewoon:'iemands berichten laten verschijnen'},
+  {cat:'sociale-media', woord:'Stalken', soort:'werkwoord', pop:2,
+   betekenis:'Heel uitgebreid iemands profiel en oude berichten bekijken, meestal uit nieuwsgierigheid. Echt stalken, iemand lastigvallen, is strafbaar; online bedoelt men er vaak gewoon mee dat je veel zoekt.',
+   voorbeeld:'Ik zat de hele avond zijn oude foto’s te stalken.',
+   herkomst:'Engels “to stalk”, besluipen.',
+   gewoon:'bij iemand rondsnuffelen'},
+  {cat:'sociale-media', woord:'Screenshot', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een foto van wat er op je scherm staat. Je bewaart of deelt er bijvoorbeeld een bericht of een kaart mee.',
+   voorbeeld:'Ik stuurde een screenshot van het gesprek.',
+   herkomst:'Engels “screen” (scherm) en “shot” (opname).',
+   gewoon:'schermafbeelding'},
+  {cat:'sociale-media', woord:'Screenrecord', soort:'werkwoord', pop:2,
+   betekenis:'Een filmpje maken van wat er op je scherm gebeurt, bijvoorbeeld om iets uit te leggen of een bericht te bewaren. Ook het filmpje zelf.',
+   voorbeeld:'Ik heb een screenrecord gemaakt van hoe de app werkt.',
+   herkomst:'Engels “screen recording”, schermopname.',
+   gewoon:'schermopname'},
+  {cat:'sociale-media', woord:'Repost', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Het bericht van iemand anders opnieuw delen op je eigen account, vaak met de naam van de maker erbij. Ook als werkwoord: “reposten”.',
+   voorbeeld:'Ik heb haar video gerepost.',
+   herkomst:'Engels “repost”, opnieuw plaatsen.',
+   gewoon:'opnieuw delen'},
+  {cat:'sociale-media', woord:'Taggen', soort:'werkwoord', pop:3,
+   betekenis:'Iemand aanwijzen op een foto of in een bericht door zijn of haar naam eraan te koppelen, zodat die persoon een melding krijgt.',
+   voorbeeld:'Tag me even op die foto.',
+   herkomst:'Engels “to tag”, een label hangen aan.',
+   gewoon:'iemand erbij zetten'},
+  {cat:'sociale-media', woord:'Liken', soort:'werkwoord', pop:3,
+   betekenis:'Op de duim- of hartjesknop drukken om te laten zien dat je iets leuk vindt.',
+   voorbeeld:'Ze liket al mijn foto’s.',
+   herkomst:'Engels “to like”.',
+   gewoon:'een hartje geven'},
+  {cat:'sociale-media', woord:'Swipen', soort:'werkwoord', pop:3,
+   betekenis:'Met je vinger over het scherm vegen, bijvoorbeeld om door filmpjes te bladeren of om op een datingapp een profiel weg te halen of leuk te vinden.',
+   voorbeeld:'Ik swipe de hele dag door filmpjes.',
+   herkomst:'Engels “to swipe”, vegen.',
+   gewoon:'vegen over het scherm'},
+  {cat:'sociale-media', woord:'Scrollen', soort:'werkwoord', pop:3,
+   betekenis:'Omhoog of omlaag door een lange pagina of lijst bladeren op je telefoon, meestal zonder vast doel.',
+   voorbeeld:'Ik lag uren te scrollen.',
+   herkomst:'Engels “to scroll”, een rol afrollen.',
+   gewoon:'door de pagina bladeren'},
+  {cat:'sociale-media', woord:'Feed', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De doorlopende lijst met berichten, foto’s en filmpjes die je ziet als je een app opent.',
+   voorbeeld:'Mijn feed staat vol met kattenfilmpjes.',
+   herkomst:'Engels “feed”, voeden.',
+   gewoon:'de lijst met berichten'},
+  {cat:'sociale-media', woord:'Bio', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Het korte stukje tekst op je profiel waarin je jezelf voorstelt.',
+   voorbeeld:'Er staat in haar bio dat ze uit Utrecht komt.',
+   herkomst:'Engels “biography”, levensbeschrijving.',
+   gewoon:'korte profielbeschrijving'},
+  {cat:'sociale-media', woord:'Alt-account', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een tweede (alternatief) account naast je hoofdaccount, bijvoorbeeld voor een kleine groep vrienden of voor foto’s die niet iedereen mag zien.',
+   voorbeeld:'Op mijn alt-account zet ik de rommelige foto’s.',
+   herkomst:'Engels “alternate account”.',
+   gewoon:'tweede account'},
+  {cat:'sociale-media', woord:'Main-account', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Je belangrijkste account, dat de meeste mensen volgen. Tegenover een alt-account.',
+   voorbeeld:'Op mijn main-account volgt iedereen me, ook mijn tante.',
+   herkomst:'Engels “main account”.',
+   gewoon:'hoofdaccount'},
+  {cat:'sociale-media', woord:'Catfish', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die zich online voordoet als een ander, met nepfoto’s en een verzonnen verhaal, vaak om iemand verliefd te maken of geld los te krijgen. Ook als werkwoord: “catfishen”.',
+   voorbeeld:'Het bleek een catfish te zijn, de foto’s waren helemaal niet van hem.',
+   herkomst:'Naar de Amerikaanse documentaire “Catfish” (2010), over iemand met zo’n nepprofiel.',
+   gewoon:'nepprofiel-maker'},
+  {cat:'sociale-media', woord:'Hashtag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een woord met een hekje (#) ervoor waarmee je een bericht bij een onderwerp indeelt, zodat anderen het kunnen vinden.',
+   voorbeeld:'Ik zette #zomer onder mijn foto.',
+   herkomst:'Engels “hash” (hekje) en “tag” (label).',
+   gewoon:'label met hekje'},
+  {cat:'sociale-media', woord:'Algoritme', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De computerregels die bepalen welke berichten en filmpjes jij te zien krijgt, op basis van wat je eerder bekeek en leuk vond.',
+   voorbeeld:'Het algoritme laat me steeds kookfilmpjes zien.',
+   herkomst:'Via het Engels, naar de middeleeuwse wiskundige al-Chwarizmi.',
+   gewoon:'de regels die bepalen wat je ziet'},
+  {cat:'sociale-media', woord:'Mute', soort:'werkwoord', pop:2,
+   betekenis:'Iemand of een gesprek de stilte in zetten, zodat je geen meldingen of berichten meer ziet, zonder dat de ander het merkt of je hem of haar ontvolgt.',
+   voorbeeld:'Ik heb hem gemute, hij zeurt de hele dag.',
+   herkomst:'Engels “mute”, dempen.',
+   gewoon:'het geluid uitzetten'},
+  {cat:'sociale-media', woord:'Blocken', soort:'werkwoord', pop:3,
+   betekenis:'Iemand de toegang tot je account ontzeggen, zodat die persoon je niet meer kan zien, volgen of berichten kan sturen.',
+   voorbeeld:'Ik heb hem geblockt na die vervelende berichten.',
+   herkomst:'Engels “to block”.',
+   gewoon:'blokkeren'},
+  {cat:'sociale-media', woord:'Unblocken', soort:'werkwoord', pop:2,
+   betekenis:'Een blokkade opheffen, zodat iemand je profiel weer kan zien en je weer kan benaderen.',
+   voorbeeld:'Ik heb hem na een maand weer geunblockt.',
+   herkomst:'Engels “to unblock”.',
+   gewoon:'de blokkade opheffen'},
+  {cat:'sociale-media', woord:'Online', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Verbonden met internet. In een app zie je zo dat iemand op dat moment aanwezig is en berichten kan lezen.',
+   voorbeeld:'Ze is online, ze ziet je berichtje vast.',
+   herkomst:'Engels “on line”.',
+   gewoon:'op internet aanwezig'},
+  {cat:'sociale-media', woord:'Offline', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Niet verbonden met internet of niet bereikbaar. Ook: iets doen zonder scherm, in het echte leven.',
+   voorbeeld:'Ik ben dit weekend offline.',
+   herkomst:'Engels “off line”.',
+   gewoon:'niet bereikbaar'},
+  {cat:'sociale-media', woord:'Lurker', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die online meeleest of meekijkt, maar zelf nooit iets plaatst of reageert.',
+   voorbeeld:'Ik ben meer een lurker, ik lees alleen mee.',
+   herkomst:'Engels “to lurk”, op de loer liggen.',
+   gewoon:'meelezer zonder reactie'},
+  {cat:'sociale-media', woord:'Creator', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand die zelf filmpjes, foto’s of andere inhoud maakt en online deelt, vaak als hobby of als beroep.',
+   voorbeeld:'Ze wil later fulltime creator worden.',
+   herkomst:'Engels “creator”, maker.',
+   gewoon:'maker van online inhoud'},
+  {cat:'sociale-media', woord:'Content', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Alles wat je online plaatst: filmpjes, foto’s en teksten. Je “maakt content”.',
+   voorbeeld:'Ik maak elke week nieuwe content.',
+   herkomst:'Engels “content”, inhoud.',
+   gewoon:'filmpjes, foto’s en teksten'},
+  {cat:'sociale-media', woord:'Collab', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een samenwerking tussen twee of meer creators, bijvoorbeeld een gezamenlijk filmpje.',
+   voorbeeld:'Ze doen volgende week een collab.',
+   herkomst:'Engels “collaboration”, ingekort.',
+   gewoon:'samenwerking'},
+  {cat:'sociale-media', woord:'Livestream', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een uitzending die op hetzelfde moment wordt getoond als hij gebeurt. Kijkers kunnen vaak meteen reageren.',
+   voorbeeld:'Ik keek naar de livestream van mijn favoriete gamer.',
+   herkomst:'Engels “live” en “stream”, stroom.',
+   gewoon:'live uitzending'},
+  {cat:'sociale-media', woord:'Fit check', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een foto of filmpje waarin je laat zien welke kleren je aanhebt en waarin je laat beoordelen hoe goed je outfit is. “Fit” is kort voor “outfit”.',
+   voorbeeld:'Fit check voor het feest!',
+   herkomst:'Engels “outfit check”.',
+   gewoon:'outfit laten zien'},
+  {cat:'sociale-media', woord:'GRWM', soort:'afkorting', pop:2,
+   betekenis:'“Get ready with me”: een filmpje waarin je je klaarmaakt (kleren, make-up, haar) en intussen vertelt of kletst.',
+   voorbeeld:'Nieuwe GRWM voor mijn eerste schooldag.',
+   herkomst:'Engels “get ready with me”, maak je met mij klaar.',
+   gewoon:'maak je met mij klaar'},
+  {cat:'sociale-media', woord:'OOTD', soort:'afkorting', pop:2,
+   betekenis:'“Outfit of the day”: een foto van wat je die dag draagt.',
+   voorbeeld:'OOTD: nieuwe jas en mijn vaste sneakers.',
+   herkomst:'Engels “outfit of the day”.',
+   gewoon:'outfit van vandaag'},
+  {cat:'sociale-media', woord:'POV-video', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een filmpje dat de kijker in een situatie plaatst, vaak met een rolverdeling die je zelf bedenkt (“POV: jij bent de nieuwe leerling”).',
+   voorbeeld:'Ik keek een POV-video over een eerste dag op een nieuwe school.',
+   herkomst:'Zie POV.',
+   gewoon:'filmpje vanuit jouw perspectief'},
+  {cat:'sociale-media', woord:'Ratio', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Als de reacties onder een bericht meer likes krijgen dan het bericht zelf. Dat betekent meestal dat veel mensen het er niet mee eens zijn. Vooral bekend van X (Twitter).',
+   voorbeeld:'Zijn bericht kreeg een ratio, iedereen was het oneens.',
+   herkomst:'Engels “ratio”, verhouding.',
+   gewoon:'meer likes op reacties dan op het bericht'},
+  {cat:'sociale-media', woord:'Comment', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een reactie onder een bericht of filmpje. Je kunt “commenten” of een “comment achterlaten”.',
+   voorbeeld:'De comments onder zijn filmpje zijn grappig.',
+   herkomst:'Engels “comment”, opmerking.',
+   gewoon:'reactie'},
+  {cat:'sociale-media', woord:'DM’en', soort:'werkwoord', pop:3,
+   betekenis:'Iemand een privébericht (een DM) sturen.',
+   voorbeeld:'Ik zal je even DM’en.',
+   herkomst:'Zie DM.',
+   gewoon:'een privébericht sturen'},
+  {cat:'sociale-media', woord:'Lowkey', soort:'bijwoord', pop:3,
+   betekenis:'Een beetje, stiekem of zonder het hard te zeggen. Je zegt het als je iets toegeeft zonder erover op te scheppen.',
+   voorbeeld:'Ik vind dat liedje lowkey best goed.',
+   herkomst:'Engels “low-key”, ingetogen.',
+   gewoon:'stiekem, een beetje'},
+  {cat:'sociale-media', woord:'Highkey', soort:'bijwoord', pop:2,
+   betekenis:'Het tegenovergestelde van lowkey: openlijk, duidelijk en echt.',
+   voorbeeld:'Ik ben highkey benieuwd naar de uitslag.',
+   herkomst:'Engels “high-key”.',
+   gewoon:'duidelijk, echt'},
+
+  /* ---------- Straattaal ---------- */
+  {cat:'straattaal', woord:'Wallah', soort:'uitroep', pop:3,
+   betekenis:'Ik zweer het. Je gebruikt het om te benadrukken dat je de waarheid spreekt of ergens van overtuigd bent.',
+   voorbeeld:'Wallah, ik heb het echt niet gedaan!',
+   herkomst:'Arabisch “wallah”, letterlijk “bij God”. Ook geschreven als “wollah” of “wolla”.',
+   gewoon:'echt waar, ik zweer het'},
+  {cat:'straattaal', woord:'Mattie', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Vriend of maat.',
+   voorbeeld:'Ik ga met mijn matties naar de stad.',
+   herkomst:'Via het Surinaams, waar “mati” vriend betekent. Het woord is verwant aan “maat”.',
+   gewoon:'vriend, maat'},
+  {cat:'straattaal', woord:'Jonge', soort:'uitroep', pop:3,
+   betekenis:'Aanspreekvorm voor een jongen of vriend. Ook een uitroep van verbazing of nadruk.',
+   voorbeeld:'Jonge, moet je dit zien!',
+   herkomst:'Verkorting van “jongen” in de Nederlandse straattaal.',
+   gewoon:'kerel, man'},
+  {cat:'straattaal', woord:'Safi', soort:'uitroep', pop:2,
+   betekenis:'Klaar, afgelopen, dat was het. Je sluit er een gesprek of discussie mee af.',
+   voorbeeld:'Ik heb nee gezegd. Safi.',
+   herkomst:'Arabisch, via het Marokkaans-Nederlands.',
+   gewoon:'klaar, punt uit'},
+  {cat:'straattaal', woord:'Fissa', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een feestje of gezellige bijeenkomst.',
+   voorbeeld:'Zaterdag is er fissa bij Ayoub thuis.',
+   herkomst:'Herkomst niet helemaal zeker. Vaak in verband gebracht met het Surinaams-Nederlands.',
+   gewoon:'feest'},
+  {cat:'straattaal', woord:'Boeie', soort:'uitroep', pop:3,
+   betekenis:'Het maakt me niet uit, het boeit me niet.',
+   voorbeeld:'Boeie, ik ga toch wel.',
+   herkomst:'Inkorting van “het boeit me niet”.',
+   gewoon:'het maakt mij niet uit'},
+  {cat:'straattaal', woord:'Flexen', soort:'werkwoord', pop:3,
+   betekenis:'Opscheppen over wat je hebt of kunt, zoals nieuwe schoenen of een mooie auto.',
+   voorbeeld:'Hij zit weer te flexen met zijn nieuwe telefoon.',
+   herkomst:'Engels “to flex”, je spieren laten zien.',
+   gewoon:'pronken, opscheppen'},
+  {cat:'straattaal', woord:'Bro', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Aanspreekvorm voor een vriend of kameraad, ook als uitroep.',
+   voorbeeld:'Bro, je gelooft nooit wat er gebeurde.',
+   herkomst:'Engels “brother”.',
+   gewoon:'vriend, maat'},
+  {cat:'straattaal', woord:'Broer', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Aanspreekvorm voor een vriend of jongen, ook als je geen familie bent.',
+   voorbeeld:'Broer, kom je ook naar het voetbalveld?',
+   herkomst:'Nederlands “broer”, in straattaal als vriendelijke aanspreekvorm.',
+   gewoon:'vriend'},
+  {cat:'straattaal', woord:'Bradda', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Broer; aanspreekvorm voor een vriend.',
+   voorbeeld:'Wat zeg je, bradda?',
+   herkomst:'Variant van het Engelse “brother”.',
+   gewoon:'vriend'},
+  {cat:'straattaal', woord:'Maat', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Vriend of kameraad. Zie ook “mattie”.',
+   voorbeeld:'Hij is mijn beste maat.',
+   herkomst:'Nederlands “maat”, met dezelfde betekenis als mattie.',
+   gewoon:'vriend'},
+  {cat:'straattaal', woord:'Fakka', soort:'uitroep', pop:2,
+   betekenis:'Groet: hoe gaat het? Ook geschreven als “faka”.',
+   voorbeeld:'Fakka, alles goed?',
+   herkomst:'Surinaams, uit het Sranantongo “fa a waka”, letterlijk “hoe loopt het?”.',
+   gewoon:'hoe gaat het?'},
+  {cat:'straattaal', woord:'Yallah', soort:'uitroep', pop:3,
+   betekenis:'Kom op, schiet op, vooruit. Je zet iemand aan om te gaan of door te zetten.',
+   voorbeeld:'Yallah, we komen te laat!',
+   herkomst:'Arabisch, via het Marokkaans-Arabisch.',
+   gewoon:'kom op, vooruit'},
+  {cat:'straattaal', woord:'Ewa', soort:'uitroep', pop:3,
+   betekenis:'Marokkaans-Arabisch woord dat vooral als begroeting dient: hoi, hallo, of een vraag als “hoe is het?” of “wat is er?”.',
+   voorbeeld:'Ewa, wat is het plan?',
+   herkomst:'Marokkaans-Arabisch.',
+   gewoon:'hoi, hoe is het?'},
+  {cat:'straattaal', woord:'Skeer', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Blut zijn, geen geld hebben.',
+   voorbeeld:'Ik ben skeer deze maand.',
+   herkomst:'Uit het Sranantongo.',
+   gewoon:'blut'},
+  {cat:'straattaal', woord:'Doekoe', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Geld.',
+   voorbeeld:'Hij heeft veel doekoe.',
+   herkomst:'Uit het Sranantongo “duku”.',
+   gewoon:'geld'},
+  {cat:'straattaal', woord:'Doekoe maken', soort:'uitdrukking', pop:2,
+   betekenis:'Geld verdienen. Zie doekoe.',
+   voorbeeld:'Ik wil doekoe maken met mijn eigen kanaal.',
+   herkomst:'Samenstelling van doekoe (geld) en “maken”.',
+   gewoon:'geld verdienen'},
+  {cat:'straattaal', woord:'Patta’s', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Schoenen.',
+   voorbeeld:'Ik heb nieuwe patta’s.',
+   herkomst:'Uit het Sranantongo “pata”.',
+   gewoon:'schoenen'},
+  {cat:'straattaal', woord:'Drip', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Stijlvolle, opvallende kleding en uitstraling. Wie drip heeft, ziet er cool en duur uit.',
+   voorbeeld:'Wat een drip, waar heb je die jas gekocht?',
+   herkomst:'Engels “drip”, druppelen; uit de Amerikaanse hiphop.',
+   gewoon:'stijl, coole kleding'},
+  {cat:'straattaal', woord:'Barkie', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Honderd euro. Soms ook geschreven als “barki”.',
+   voorbeeld:'Die schoenen kostten een barkie.',
+   herkomst:'Surinaams-Nederlands.',
+   gewoon:'honderd euro'},
+  {cat:'straattaal', woord:'Ouleh', soort:'uitroep', pop:2,
+   betekenis:'Ik zweer het. Variant van “wallah”.',
+   voorbeeld:'Ouleh, ik zag hem echt!',
+   herkomst:'Variant van wallah, uit het Arabisch.',
+   gewoon:'echt waar, ik zweer het'},
+  {cat:'straattaal', woord:'Tatta', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Straattaal voor een (witte) Nederlander. De toon hangt af van wie het zegt en hoe; het kan ook denigrerend klinken.',
+   voorbeeld:'Mijn buurman is een tatta, maar hij kent alle straattaal.',
+   herkomst:'Herkomst niet helemaal zeker.',
+   gewoon:'Nederlander'},
+  {cat:'straattaal', woord:'Mocro', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Informeel woord voor een Nederlander met Marokkaanse achtergrond. Het kan neutraal of juist plagerig bedoeld zijn, afhankelijk van wie het zegt en hoe.',
+   voorbeeld:'Hij noemt zichzelf een trotse mocro.',
+   herkomst:'Korte vorm van “Marokkaan”.',
+   gewoon:'Nederlander met Marokkaanse achtergrond'},
+  {cat:'straattaal', woord:'Osso', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Huis of thuis.',
+   voorbeeld:'Kom je bij mij in de osso?',
+   herkomst:'Uit het Sranantongo, afkomstig van het Engelse “house”.',
+   gewoon:'huis'},
+  {cat:'straattaal', woord:'Fittie', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Ruzie of gevecht, met woorden of met vuisten.',
+   voorbeeld:'Er was een fittie voor de school.',
+   herkomst:'Van het Engelse “fight” of het Sranantongo “feti”.',
+   gewoon:'ruzie, gevecht'},
+  {cat:'straattaal', woord:'Kifesh', soort:'uitroep', pop:1,
+   betekenis:'Hoe? Ook gebruikt als groet: hoe gaat het?',
+   voorbeeld:'Kifesh, alles goed?',
+   herkomst:'Marokkaans-Arabisch.',
+   gewoon:'hoe gaat het?'},
+  {cat:'straattaal', woord:'Smoken', soort:'werkwoord', pop:2,
+   betekenis:'Roken, in jongerentaal vooral het roken van een joint of wiet. Roken is slecht voor je gezondheid.',
+   voorbeeld:'Ze gaan na school even smoken.',
+   herkomst:'Engels “to smoke”.',
+   gewoon:'roken'},
+  {cat:'straattaal', woord:'Loesoe', soort:'bijvoeglijk naamwoord', pop:1,
+   betekenis:'Oorspronkelijk: weg, kwijt, verdwenen. Tegenwoordig ook: los, wild of dronken.',
+   voorbeeld:'Hij was helemaal loesoe op het feest.',
+   herkomst:'Uit het Sranantongo “lusu”, los.',
+   gewoon:'weg, los'},
+  {cat:'straattaal', woord:'Fatoe', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Grapje of grap. Kan afhankelijk van de zin ook “cool” of “chill” betekenen.',
+   voorbeeld:'Dat was maar fatoe, niet serieus bedoeld.',
+   herkomst:'Straattaal; de herkomst is niet helemaal zeker.',
+   gewoon:'grapje'},
+  {cat:'straattaal', woord:'Fatoe maken', soort:'uitdrukking', pop:1,
+   betekenis:'Grappen maken, iemand voor de gek houden. Zie fatoe.',
+   voorbeeld:'Ze zaten de hele pauze fatoe te maken.',
+   herkomst:'Samenstelling van fatoe (grap) en “maken”.',
+   gewoon:'grappen maken'},
+  {cat:'straattaal', woord:'Niffo', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Neef of goede vriend. Meervoud: “niffo’s”.',
+   voorbeeld:'Dat is mijn niffo.',
+   herkomst:'Straattaal; de herkomst is niet helemaal zeker.',
+   gewoon:'neef, vriend'},
+  {cat:'straattaal', woord:'Sma', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Oorspronkelijk meisje. Veel jongeren kennen het woord niet meer; het wordt ook omgedraaid tot “ams”.',
+   voorbeeld:'Wie is die sma bij jullie?',
+   herkomst:'Straattaal met Surinaamse wortels.',
+   gewoon:'meisje'},
+  {cat:'straattaal', woord:'Dushi', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Schatje of liefje. Ook: lekker of zoet.',
+   voorbeeld:'Hé dushi, hoe gaat het?',
+   herkomst:'Papiaments, de taal van Curaçao, Aruba en Bonaire.',
+   gewoon:'schatje, liefje'},
+  {cat:'straattaal', woord:'Kapot', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'In straattaal: heel erg goed, zoals in “kapot goed”.',
+   voorbeeld:'Die film was kapot, man!',
+   herkomst:'Nederlands woord met een nieuwe betekenis in straattaal.',
+   gewoon:'heel goed'},
+  {cat:'straattaal', woord:'Swag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Zelfverzekerde, stoere uitstraling en stijl.',
+   voorbeeld:'Hij loopt met zoveel swag.',
+   herkomst:'Engels “swag”, verwant aan “swagger” (branie); uit de Amerikaanse hiphop.',
+   gewoon:'stoere stijl'},
+  {cat:'straattaal', woord:'Drippy', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Stijlvol en cool gekleed. Afgeleid van “drip”.',
+   voorbeeld:'Wat zie jij er drippy uit!',
+   herkomst:'Engels, zie drip.',
+   gewoon:'stijlvol'},
+  {cat:'straattaal', woord:'Fit', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Kort voor “outfit”: de kleren die je aanhebt. Niet te verwarren met “fit” als in gezond.',
+   voorbeeld:'Wat een mooie fit!',
+   herkomst:'Engels “outfit”, ingekort.',
+   gewoon:'outfit'},
+  {cat:'straattaal', woord:'Fresh', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Er netjes, nieuw en stijlvol uitzien, of iets dat heel goed is.',
+   voorbeeld:'Die nieuwe sneakers zijn echt fresh.',
+   herkomst:'Engels “fresh”, vers.',
+   gewoon:'vers, strak'},
+  {cat:'straattaal', woord:'Clean', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Netjes, strak of mooi uitgevoerd. Ook gebruikt voor iets dat heel goed gedaan is.',
+   voorbeeld:'Wat een clean kapsel!',
+   herkomst:'Engels “clean”, schoon.',
+   gewoon:'netjes, strak'},
+  {cat:'straattaal', woord:'Savage', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Heel stoer of brutaal, vaak als compliment als iemand iets durft of een gevatte, harde reactie geeft.',
+   voorbeeld:'Wat een savage reactie, iedereen schrok.',
+   herkomst:'Engels “savage”, wild.',
+   gewoon:'brutaal, stoer'},
+  {cat:'straattaal', woord:'Salty', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Chagrijnig of bitter omdat iets niet ging zoals je wilde, vooral na een verlies of kritiek.',
+   voorbeeld:'Hij is nog steeds salty omdat hij verloor.',
+   herkomst:'Engels “salty”, zout; vooral bekend uit gaming.',
+   gewoon:'gekrenkt, chagrijnig'},
+  {cat:'straattaal', woord:'Hustle', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hard werken en slim zijn om geld te verdienen, vaak met meerdere klussen of eigen projectjes. Het werkwoord is “hosselen”.',
+   voorbeeld:'Zijn hustle is kleding verkopen via Instagram.',
+   herkomst:'Engels “hustle”, jagen; uit de Amerikaanse straatcultuur.',
+   gewoon:'je slag slaan'},
+
+  /* ---------- Gaming ---------- */
+  {cat:'gaming', woord:'GG', soort:'afkorting', pop:3,
+   betekenis:'Good game. Je zegt het na een potje om te laten zien dat het sportief was, ook als je verloor.',
+   voorbeeld:'GG, goed gespeeld allemaal.',
+   herkomst:'Engels “good game”.',
+   gewoon:'goed gespeeld'},
+  {cat:'gaming', woord:'Noob', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een beginner of iemand die het spel slecht beheerst. Soms een plagerige scheldnaam.',
+   voorbeeld:'Wat een noob, hij loopt de hele tijd tegen de muur.',
+   herkomst:'Verbastering van het Engelse “newbie”, nieuwkomer.',
+   gewoon:'beginneling, groentje'},
+  {cat:'gaming', woord:'Rage quitten', soort:'werkwoord', pop:2,
+   betekenis:'Uit woede midden in een spel stoppen, vaak na een verlies of een oneerlijk gevoel.',
+   voorbeeld:'Hij rage quitte nadat hij voor de derde keer verloor.',
+   herkomst:'Engels “rage” (woede) plus “quit” (stoppen).',
+   gewoon:'boos weglopen uit een spel'},
+  {cat:'gaming', woord:'Grinden', soort:'werkwoord', pop:2,
+   betekenis:'Steeds dezelfde taak in een spel herhalen om punten, geld of een hoger level te halen.',
+   voorbeeld:'Ik moet nog tien uur grinden voor die outfit.',
+   herkomst:'Engels “to grind”, malen of zwoegen.',
+   gewoon:'ploeteren, eentonig herhalen'},
+  {cat:'gaming', woord:'Lag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Vertraging in beeld of spel door een trage internetverbinding. Je personage reageert te laat.',
+   voorbeeld:'Door de lag kon ik niet meer ontwijken.',
+   herkomst:'Engels “to lag”, achterblijven.',
+   gewoon:'vertraging'},
+  {cat:'gaming', woord:'Clutch', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Een moeilijke situatie in je eentje oplossen, bijvoorbeeld als laatste overgebleven speler het potje winnen.',
+   voorbeeld:'Wat een clutch! Hij won het zomaar in zijn eentje tegen drie.',
+   herkomst:'Engels. Ook in de sport gebruikt voor beslissende momenten.',
+   gewoon:'beslissend op het kritieke moment'},
+  {cat:'gaming', woord:'Smurf', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Een ervaren speler die met een nieuw account tegen beginners speelt.',
+   voorbeeld:'Dit is vast een smurf, niemand mist zo weinig.',
+   herkomst:'Herkomst niet helemaal zeker. De term bestaat al jaren in online games.',
+   gewoon:'ervaren speler met een nepaccount'},
+  {cat:'gaming', woord:'GGWP', soort:'afkorting', pop:2,
+   betekenis:'“Good game, well played”: wat je na een potje zegt als compliment aan de tegenstander.',
+   voorbeeld:'GGWP, jullie waren sterk.',
+   herkomst:'Engels “good game, well played”.',
+   gewoon:'goed gespeeld'},
+  {cat:'gaming', woord:'Pro', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een speler die heel goed is of er zijn beroep van maakt. Ook als compliment: “je bent pro”.',
+   voorbeeld:'Hij is pro in dit spel.',
+   herkomst:'Engels “professional”.',
+   gewoon:'uitblinker'},
+  {cat:'gaming', woord:'Tryhard', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand die zich te veel inspant om te winnen, ook als het maar een spel is. Kan neutraal of plagerig bedoeld zijn.',
+   voorbeeld:'Doe niet zo tryhard, het is maar een potje.',
+   herkomst:'Engels “try hard”.',
+   gewoon:'iemand die extreem zijn best doet'},
+  {cat:'gaming', woord:'AFK', soort:'afkorting', pop:3,
+   betekenis:'“Away from keyboard”: even niet achter het scherm. Je meldt het aan je team in een spel.',
+   voorbeeld:'Ik ben even AFK, ik haal pizza.',
+   herkomst:'Engels “away from keyboard”.',
+   gewoon:'even weg'},
+  {cat:'gaming', woord:'BRB', soort:'afkorting', pop:3,
+   betekenis:'“Be right back”: ik ben zo terug.',
+   voorbeeld:'BRB, de bel gaat.',
+   herkomst:'Engels “be right back”.',
+   gewoon:'ben zo terug'},
+  {cat:'gaming', woord:'GLHF', soort:'afkorting', pop:2,
+   betekenis:'“Good luck, have fun”: wat je aan het begin van een potje zegt.',
+   voorbeeld:'GLHF allemaal!',
+   herkomst:'Engels “good luck, have fun”.',
+   gewoon:'veel succes en plezier'},
+  {cat:'gaming', woord:'EZ', soort:'afkorting', pop:3,
+   betekenis:'“Easy”: heel gemakkelijk. Je zegt het na een zege, soms plagerig of arrogant.',
+   voorbeeld:'EZ, dat was zo gewonnen.',
+   herkomst:'Engels “easy”.',
+   gewoon:'makkelijk'},
+  {cat:'gaming', woord:'OP', soort:'afkorting', pop:3,
+   betekenis:'“Overpowered”: te sterk. Een wapen of personage dat oneerlijk veel voordeel geeft.',
+   voorbeeld:'Dat wapen is helemaal OP.',
+   herkomst:'Engels “overpowered”.',
+   gewoon:'te sterk'},
+  {cat:'gaming', woord:'Nerf', soort:'werkwoord', pop:2,
+   betekenis:'Een wapen, personage of onderdeel in een spel zwakker maken, meestal door de makers in een update. Ook “nerfen” of “generfd”.',
+   voorbeeld:'Ze hebben mijn favoriete wapen generfd, nu is het veel zwakker.',
+   herkomst:'Engels “nerf”, naar het speelgoedmerk Nerf met zachte schuimkogels.',
+   gewoon:'zwakker maken'},
+  {cat:'gaming', woord:'Buff', soort:'werkwoord', pop:2,
+   betekenis:'Het tegenovergestelde van nerf: iets sterker maken door een update. Ook “buffen” of “gebufft”.',
+   voorbeeld:'Dat personage is gebufft, nu is het veel sterker.',
+   herkomst:'Engels “buff”, versterking.',
+   gewoon:'sterker maken'},
+  {cat:'gaming', woord:'Spawn', soort:'werkwoord', pop:2,
+   betekenis:'Verschijnen in het spel, bijvoorbeeld een speler die begint of een voorwerp dat opduikt. Ook het punt waar je verschijnt.',
+   voorbeeld:'Ik spawn naast de vijand.',
+   herkomst:'Engels “to spawn”, voortbrengen.',
+   gewoon:'verschijnen'},
+  {cat:'gaming', woord:'Respawn', soort:'werkwoord', pop:2,
+   betekenis:'Opnieuw verschijnen in het spel nadat je bent uitgeschakeld.',
+   voorbeeld:'Na vijf seconden respawn je.',
+   herkomst:'Engels “respawn”.',
+   gewoon:'opnieuw verschijnen'},
+  {cat:'gaming', woord:'Camping', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Op één plek blijven zitten of liggen wachten op tegenstanders in plaats van te bewegen. Wie dat doet is een “camper”; het werkwoord is “campen”.',
+   voorbeeld:'Hij zit al tien minuten in die hoek te campen.',
+   herkomst:'Engels “camping”, kamperen.',
+   gewoon:'op de loer liggen'},
+  {cat:'gaming', woord:'Loot', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Buit: spullen of beloningen die je in een spel vindt of krijgt.',
+   voorbeeld:'Ik vond zeldzame loot in die kist.',
+   herkomst:'Engels “loot”, buit.',
+   gewoon:'buit'},
+  {cat:'gaming', woord:'Drop', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Spullen die uit de lucht vallen of achterblijven na een gevecht. Ook de plek waar je begint te spelen.',
+   voorbeeld:'Ik landde bij de drop en pakte het beste wapen.',
+   herkomst:'Engels “drop”, laten vallen.',
+   gewoon:'gevallen buit'},
+  {cat:'gaming', woord:'Skin', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een andere uiterlijke look voor je personage of wapen in het spel, soms gratis en soms te koop. Het verandert niets aan hoe goed je speelt.',
+   voorbeeld:'Ik kocht een nieuwe skin voor mijn wapen.',
+   herkomst:'Engels “skin”, huid.',
+   gewoon:'andere uitstraling'},
+  {cat:'gaming', woord:'XP', soort:'afkorting', pop:3,
+   betekenis:'“Experience points”: punten die je verdient als je speelt, waarmee je een hoger level haalt.',
+   voorbeeld:'Ik krijg dubbele XP dit weekend.',
+   herkomst:'Engels “experience points”.',
+   gewoon:'ervaringspunten'},
+  {cat:'gaming', woord:'Levelen', soort:'werkwoord', pop:3,
+   betekenis:'In een spel een hoger niveau bereiken door punten te verdienen.',
+   voorbeeld:'Ik moet nog twee keer levelen.',
+   herkomst:'Engels “to level (up)”.',
+   gewoon:'een hoger niveau halen'},
+  {cat:'gaming', woord:'Carry', soort:'werkwoord', pop:3,
+   betekenis:'Het team naar de winst slepen doordat je veel beter speelt dan de rest. Wie dat doet is “de carry”.',
+   voorbeeld:'Ik moest dit potje helemaal alleen carryen.',
+   herkomst:'Engels “to carry”, dragen.',
+   gewoon:'het team dragen'},
+  {cat:'gaming', woord:'Ping', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De tijd die een signaal nodig heeft tussen jouw computer en de server; hoe lager, hoe soepeler je speelt. In sommige spellen ook een markering waarmee je iets aan je team laat zien.',
+   voorbeeld:'Mijn ping is hoog, daardoor lag ik.',
+   herkomst:'Engels, naar het geluid van een sonar.',
+   gewoon:'vertraging in de verbinding'},
+  {cat:'gaming', woord:'Aim', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hoe goed je kunt richten en raken in schietspellen. Wie “goede aim” heeft, raakt bijna altijd.',
+   voorbeeld:'Wat een goede aim!',
+   herkomst:'Engels “aim”, richten.',
+   gewoon:'richtvaardigheid'},
+  {cat:'gaming', woord:'Headshot', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een treffer op het hoofd van een tegenstander in een spel, vaak extra sterk of meteen beslissend.',
+   voorbeeld:'Dat was een headshot van ver weg!',
+   herkomst:'Engels “head” en “shot”.',
+   gewoon:'treffer op het hoofd'},
+  {cat:'gaming', woord:'Killstreak', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een reeks tegenstanders die je achter elkaar uitschakelt zonder zelf uitgeschakeld te worden. Soms levert het een extra beloning op.',
+   voorbeeld:'Ik haalde een killstreak van tien.',
+   herkomst:'Engels “kill” en “streak”, reeks.',
+   gewoon:'reeks uitschakelingen'},
+  {cat:'gaming', woord:'Squad', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Je team of groepje vrienden waarmee je samen speelt, vaak vier spelers.',
+   voorbeeld:'Mijn squad speelt elke vrijdag.',
+   herkomst:'Engels “squad”, peloton.',
+   gewoon:'groepje spelers'},
+  {cat:'gaming', woord:'Duo', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Twee spelers die samen als team spelen.',
+   voorbeeld:'We spelen als duo.',
+   herkomst:'Latijn “duo”, twee.',
+   gewoon:'koppel'},
+  {cat:'gaming', woord:'Solo', soort:'bijwoord', pop:3,
+   betekenis:'In je eentje spelen, zonder team.',
+   voorbeeld:'Ik speel liever solo.',
+   herkomst:'Italiaans “solo”, alleen.',
+   gewoon:'alleen'},
+  {cat:'gaming', woord:'Ranked', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Een spelmodus waarin je punten wint of verliest en tegenstanders krijgt van jouw niveau.',
+   voorbeeld:'Ik speel alleen nog ranked.',
+   herkomst:'Engels “ranked”, gerangschikt.',
+   gewoon:'wedstrijdmodus met klassement'},
+  {cat:'gaming', woord:'Casual', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Zonder druk spelen, voor de gezelligheid; tegenover ranked.',
+   voorbeeld:'Vanavond speel ik casual met vrienden.',
+   herkomst:'Engels “casual”, ongedwongen.',
+   gewoon:'ontspannen'},
+  {cat:'gaming', woord:'Lobby', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De wachtruimte in een spel waar spelers samenkomen, een team maken en wachten voordat het potje begint.',
+   voorbeeld:'We wachten in de lobby.',
+   herkomst:'Engels “lobby”, hal.',
+   gewoon:'wachtkamer'},
+  {cat:'gaming', woord:'Queue', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De wachtrij om in een potje te komen. Je “zit in de queue” tot er genoeg spelers zijn. Ook werkwoord: “queuen”.',
+   voorbeeld:'De queue duurde vijf minuten.',
+   herkomst:'Engels “queue”, rij.',
+   gewoon:'wachtrij'},
+  {cat:'gaming', woord:'Matchmaking', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Het systeem dat spelers aan elkaar koppelt op basis van niveau.',
+   voorbeeld:'De matchmaking zet me steeds tegen betere spelers.',
+   herkomst:'Engels “matchmaking”.',
+   gewoon:'spelers koppelen'},
+  {cat:'gaming', woord:'Meta', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De manier van spelen of de keuzes die op dit moment het meest effectief zijn, bijvoorbeeld de sterkste personages.',
+   voorbeeld:'Dit personage is nu de meta.',
+   herkomst:'Engels, vaak uitgelegd als “most effective tactics available”.',
+   gewoon:'de beste tactiek op dit moment'},
+  {cat:'gaming', woord:'AFK’er', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een speler die midden in een potje niet meespeelt omdat hij of zij even weg is.',
+   voorbeeld:'Onze AFK’er kostte ons het potje.',
+   herkomst:'Zie AFK.',
+   gewoon:'speler die niet meedoet'},
+  {cat:'gaming', woord:'Toxic', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Vervelend, kwetsend gedrag in de chat of in het spel: schelden, uitlachen of expres het potje verpesten.',
+   voorbeeld:'Het team was zo toxic dat ik stopte.',
+   herkomst:'Engels “toxic”, giftig.',
+   gewoon:'giftig gedrag'},
+  {cat:'gaming', woord:'Feed', soort:'werkwoord', pop:2,
+   betekenis:'Telkens doodgaan en zo punten weggeven aan de tegenstander, per ongeluk of expres. Wie dat doet “feedt”.',
+   voorbeeld:'Hij feedt al de hele game.',
+   herkomst:'Engels “to feed”, voeren.',
+   gewoon:'de tegenstander voeden'},
+  {cat:'gaming', woord:'Sweaty', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Heel serieus en fanatiek spelen, met alles wat je hebt om te winnen. Ook: spelers die dat doen.',
+   voorbeeld:'Die lobby zit vol sweaty spelers.',
+   herkomst:'Engels “sweaty”, bezweet.',
+   gewoon:'heel fanatiek'},
+  {cat:'gaming', woord:'One tap', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een tegenstander met één schot uitschakelen.',
+   voorbeeld:'Hij one-tapte me van ver weg.',
+   herkomst:'Engels “one tap”, één tik.',
+   gewoon:'in één schot raken'},
+  {cat:'gaming', woord:'Wipe', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Het hele team of alle spelers die tegelijk verslagen worden. In sommige spellen ook een reset van de voortgang.',
+   voorbeeld:'Ze wipeten ons hele team.',
+   herkomst:'Engels “wipe”, wissen.',
+   gewoon:'iedereen uitschakelen'},
+  {cat:'gaming', woord:'Loadout', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De set wapens, spullen en eigenschappen die je voor een potje kiest.',
+   voorbeeld:'Mijn loadout is gemaakt voor korte afstand.',
+   herkomst:'Engels “loadout”.',
+   gewoon:'uitrusting'},
+  {cat:'gaming', woord:'Controller', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Het apparaat met knoppen en stokjes waarmee je een spel op een console bestuurt.',
+   voorbeeld:'Mijn controller ging kapot.',
+   herkomst:'Engels “controller”, bediener.',
+   gewoon:'bediening'},
+  {cat:'gaming', woord:'GG EZ', soort:'afkorting', pop:2,
+   betekenis:'“Good game, easy”: na een zege gezegd, vaak als provocatie. In veel spellen wordt dit als toxic gezien.',
+   voorbeeld:'Ze typten GG EZ na hun winst.',
+   herkomst:'Zie GG en EZ.',
+   gewoon:'goed gespeeld, makkelijk'},
+
+  /* ---------- Memes & internet ---------- */
+  {cat:'memes-internet', woord:'Meme', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een afbeelding, filmpje of zin die door mensen wordt aangepast en razendsnel wordt doorgestuurd, meestal grappig bedoeld.',
+   voorbeeld:'Dat plaatje van die kat is gisteren een meme geworden.',
+   herkomst:'Bedacht door bioloog Richard Dawkins in 1976 voor ideeën die zich verspreiden zoals genen. Uitspraak: mîm.',
+   gewoon:'internetgrap'},
+  {cat:'memes-internet', woord:'Trollen', soort:'werkwoord', pop:2,
+   betekenis:'Online expres mensen irriteren of uitlokken om een reactie te krijgen.',
+   voorbeeld:'Hij trolt al weken op het forum.',
+   herkomst:'Engels “trolling”, mogelijk naar het slepend vissen met een lijn om iets te laten bijten.',
+   gewoon:'uitlokken, treiteren'},
+  {cat:'memes-internet', woord:'Clickbait', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een kop of plaatje dat je nieuwsgierig maakt om te klikken, terwijl de inhoud vaak tegenvalt.',
+   voorbeeld:'“Je gelooft nooit wat hij daarna deed!” is typische clickbait.',
+   herkomst:'Engels “click” plus “bait” (aas).',
+   gewoon:'lokkertje'},
+  {cat:'memes-internet', woord:'Touch grass', soort:'uitdrukking', pop:2,
+   betekenis:'Grappige opmerking: ga eens naar buiten, je zit te veel online. Je zegt het tegen iemand die te fanatiek reageert.',
+   voorbeeld:'Je maakt je al drie uur druk op dat forum. Touch grass.',
+   herkomst:'Engels, letterlijk “raak gras aan”.',
+   gewoon:'ga eens naar buiten'},
+  {cat:'memes-internet', woord:'Brainrot', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Online inhoud van lage kwaliteit die je hersenen zou verslappen, en het gevoel dat je daarvan krijgt. Oxford University Press koos “brain rot” in 2024 tot woord van het jaar.',
+   voorbeeld:'Ik keek twee uur filmpjes, mijn brein is helemaal brainrot.',
+   herkomst:'Engels “brain rot”, hersenverrotting.',
+   gewoon:'hersenloos tijdverdrijf'},
+  {cat:'memes-internet', woord:'NPC', soort:'afkorting', pop:2,
+   betekenis:'Letterlijk “non-player character”, een computerfiguurtje dat vaste zinnen herhaalt. Voor mensen: iemand die lijkt te doen wat iedereen doet, zonder eigen mening.',
+   voorbeeld:'Hij herhaalt gewoon wat iedereen zegt, echt een NPC.',
+   herkomst:'Uit de gamewereld: personages in een spel die niet door een speler worden bestuurd.',
+   gewoon:'meeloper'},
+  {cat:'memes-internet', woord:'Skibidi', soort:'uitroep', pop:2,
+   betekenis:'Een betekenisloos modewoord. Kinderen gebruiken het als grap, zonder echte betekenis.',
+   voorbeeld:'“Skibidi!” “Wat bedoel je?” “Niks, het is gewoon grappig.”',
+   herkomst:'Uit de YouTube-animatiereeks “Skibidi Toilet” (2023).',
+   gewoon:'onzinwoord'},
+  {cat:'memes-internet', woord:'Ate', soort:'werkwoord', pop:3,
+   betekenis:'“She ate” of “he ate”: iets geweldig gedaan, indruk gemaakt. Je zegt het als compliment over een prestatie of outfit.',
+   voorbeeld:'Haar optreden? Ate!',
+   herkomst:'Engels “to eat”; via sociale media verspreid.',
+   gewoon:'geweldig gedaan'},
+  {cat:'memes-internet', woord:'Left no crumbs', soort:'uitdrukking', pop:2,
+   betekenis:'Iets zo goed doen dat er niets overblijft om op aan te merken. Vaak gezegd samen met “ate”.',
+   voorbeeld:'Haar presentatie? Ate and left no crumbs.',
+   herkomst:'Engels, letterlijk “liet geen kruimels achter”.',
+   gewoon:'perfect gedaan'},
+  {cat:'memes-internet', woord:'Period', soort:'uitroep', pop:2,
+   betekenis:'Punt uit, daar valt niets meer aan toe te voegen. Ook geschreven als “periodt”.',
+   voorbeeld:'Dat was de beste serie ooit, period.',
+   herkomst:'Engels “period”, punt.',
+   gewoon:'punt uit'},
+  {cat:'memes-internet', woord:'Fr', soort:'afkorting', pop:3,
+   betekenis:'“For real”: echt waar, echt.',
+   voorbeeld:'Het was fr zo grappig.',
+   herkomst:'Engels “for real”.',
+   gewoon:'echt waar'},
+  {cat:'memes-internet', woord:'Ngl', soort:'afkorting', pop:3,
+   betekenis:'“Not gonna lie”: eerlijk gezegd.',
+   voorbeeld:'Ngl, ik vond de film saai.',
+   herkomst:'Engels “not gonna lie”.',
+   gewoon:'eerlijk gezegd'},
+  {cat:'memes-internet', woord:'Icl', soort:'afkorting', pop:2,
+   betekenis:'“I can’t lie”: eerlijk gezegd. Gebruikt zoals Ngl.',
+   voorbeeld:'Icl, ik vond het mooi.',
+   herkomst:'Engels “I can’t lie”.',
+   gewoon:'eerlijk gezegd'},
+  {cat:'memes-internet', woord:'TBH', soort:'afkorting', pop:3,
+   betekenis:'“To be honest”: eerlijk gezegd.',
+   voorbeeld:'TBH, ik had niks verwacht.',
+   herkomst:'Engels “to be honest”.',
+   gewoon:'eerlijk gezegd'},
+  {cat:'memes-internet', woord:'IDK', soort:'afkorting', pop:3,
+   betekenis:'“I don’t know”: ik weet het niet.',
+   voorbeeld:'IDK, misschien morgen?',
+   herkomst:'Engels “I don’t know”.',
+   gewoon:'ik weet het niet'},
+  {cat:'memes-internet', woord:'IDC', soort:'afkorting', pop:2,
+   betekenis:'“I don’t care”: het maakt me niet uit.',
+   voorbeeld:'IDC, kies maar.',
+   herkomst:'Engels “I don’t care”.',
+   gewoon:'het maakt me niet uit'},
+  {cat:'memes-internet', woord:'IMO', soort:'afkorting', pop:2,
+   betekenis:'“In my opinion”: naar mijn mening.',
+   voorbeeld:'IMO is de eerste film beter.',
+   herkomst:'Engels “in my opinion”.',
+   gewoon:'volgens mij'},
+  {cat:'memes-internet', woord:'RN', soort:'afkorting', pop:3,
+   betekenis:'“Right now”: op dit moment, meteen.',
+   voorbeeld:'Ik heb RN zo’n honger.',
+   herkomst:'Engels “right now”.',
+   gewoon:'nu'},
+  {cat:'memes-internet', woord:'TTYL', soort:'afkorting', pop:2,
+   betekenis:'“Talk to you later”: ik praat je later weer.',
+   voorbeeld:'Moet gaan, TTYL.',
+   herkomst:'Engels “talk to you later”.',
+   gewoon:'tot later'},
+  {cat:'memes-internet', woord:'LMK', soort:'afkorting', pop:2,
+   betekenis:'“Let me know”: laat het me weten.',
+   voorbeeld:'LMK als je er bent.',
+   herkomst:'Engels “let me know”.',
+   gewoon:'laat het me weten'},
+  {cat:'memes-internet', woord:'W', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'“Win”: een succes of goede zaak. Je zegt “W” om iets goeds aan te geven.',
+   voorbeeld:'Een nieuwe fiets? Dat is een W.',
+   herkomst:'Engels “win”, winst.',
+   gewoon:'winst, succes'},
+  {cat:'memes-internet', woord:'L', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'“Loss”: een nederlaag of tegenvaller. “Take the L” betekent dat je accepteert dat je verloren hebt.',
+   voorbeeld:'Ik miste de bus, wat een L.',
+   herkomst:'Engels “loss”, verlies.',
+   gewoon:'verlies, tegenvaller'},
+  {cat:'memes-internet', woord:'Mid', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Middelmatig, niet bijzonder. Meestal licht negatief.',
+   voorbeeld:'De film was een beetje mid.',
+   herkomst:'Engels “mid”, kort voor “middle” of “middelmatig”.',
+   gewoon:'middelmatig'},
+  {cat:'memes-internet', woord:'Fire', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Heel goed, geweldig. Vaak gezegd over muziek of outfits, soms met een vuur-emoji.',
+   voorbeeld:'Dat nummer is fire.',
+   herkomst:'Engels “fire”, vuur.',
+   gewoon:'heel goed'},
+  {cat:'memes-internet', woord:'Sussy', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Verdacht; een grappige versie van “sus”.',
+   voorbeeld:'Dat is wel sussy.',
+   herkomst:'Afgeleid van “sus”, uit het spel Among Us.',
+   gewoon:'verdacht'},
+  {cat:'memes-internet', woord:'Bet', soort:'uitroep', pop:3,
+   betekenis:'Oké, afgesproken. Je zegt het als je met iets instemt.',
+   voorbeeld:'Zie ik je om zeven uur? Bet.',
+   herkomst:'Engels, uit Amerikaanse straattaal.',
+   gewoon:'afgesproken'},
+  {cat:'memes-internet', woord:'Cap', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een leugen of overdrijving. Zeg je “cap!” tegen iemand, dan beschuldig je hem of haar van liegen.',
+   voorbeeld:'Dat is cap, dat heb je nooit gedaan.',
+   herkomst:'Amerikaanse straattaal, “to cap”, overdrijven.',
+   gewoon:'leugen'},
+  {cat:'memes-internet', woord:'Bussin', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Heel erg lekker, vooral over eten.',
+   voorbeeld:'Deze pizza is bussin.',
+   herkomst:'Engels; bekend geworden via sociale media.',
+   gewoon:'erg lekker'},
+  {cat:'memes-internet', woord:'Sheesh', soort:'uitroep', pop:2,
+   betekenis:'Uitroep van bewondering of verbazing, soms plagerig.',
+   voorbeeld:'Sheesh, wat een auto!',
+   herkomst:'Engels, een uitgerekte variant van “jeez”.',
+   gewoon:'wauw'},
+  {cat:'memes-internet', woord:'Slaps', soort:'werkwoord', pop:2,
+   betekenis:'Over muziek: heel goed. “Dit nummer slaps.”',
+   voorbeeld:'Dat liedje slaps echt.',
+   herkomst:'Engels “to slap”.',
+   gewoon:'is geweldig'},
+  {cat:'memes-internet', woord:'Based', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Zelfverzekerd jezelf zijn en eerlijk zeggen wat je denkt, zonder je iets aan te trekken van anderen. Wordt ook in politieke discussies gebruikt.',
+   voorbeeld:'Dat was een based antwoord.',
+   herkomst:'Engels, uit de Amerikaanse internetcultuur.',
+   gewoon:'zelfverzekerd jezelf'},
+  {cat:'memes-internet', woord:'Cooked', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Verloren, kansloos, in de problemen. “We zijn cooked” betekent dat het niet meer goedkomt.',
+   voorbeeld:'Ik heb niet geleerd, ik ben cooked.',
+   herkomst:'Engels “cooked”, gaar.',
+   gewoon:'verloren, kansloos'},
+  {cat:'memes-internet', woord:'Let him cook', soort:'uitdrukking', pop:2,
+   betekenis:'Laat iemand zijn gang gaan: hij heeft een goed idee en moet de ruimte krijgen.',
+   voorbeeld:'Laat hem maar, let him cook.',
+   herkomst:'Engels “let him cook”.',
+   gewoon:'laat hem maar begaan'},
+  {cat:'memes-internet', woord:'Cooking', soort:'werkwoord', pop:2,
+   betekenis:'Goed bezig zijn, op dreef zijn: “he’s cooking”.',
+   voorbeeld:'Hij is echt aan het cooken vandaag.',
+   herkomst:'Engels “cooking”.',
+   gewoon:'goed bezig'},
+  {cat:'memes-internet', woord:'Gyatt', soort:'uitroep', pop:2,
+   betekenis:'Uitroep van verbazing, een verbastering van “goddamn”. Wordt vaak gezegd over iemands lichaam en kan daardoor wat grof overkomen.',
+   voorbeeld:'Gyatt, wat een snelle auto!',
+   herkomst:'Engels “goddamn”, uitgesproken als “gyatt”.',
+   gewoon:'verdorie'},
+  {cat:'memes-internet', woord:'Sigma', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Een zelfstandige, stoere persoon die zijn eigen weg gaat. Vaak als grap gebruikt (“sigma male”).',
+   voorbeeld:'Hij loopt zo zelfverzekerd rond, echt sigma.',
+   herkomst:'Griekse letter sigma; uit internetcultuur rond “alfa” en “beta”.',
+   gewoon:'zelfstandig, stoer'},
+  {cat:'memes-internet', woord:'Ohio', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Meme-woord voor iets vreemds of onverklaarbaars: “only in Ohio”.',
+   voorbeeld:'Wat gebeurt hier? Dit is echt Ohio.',
+   herkomst:'Naar de Amerikaanse staat Ohio; een internetgrap.',
+   gewoon:'vreemd, raar'},
+  {cat:'memes-internet', woord:'Lore', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Het achtergrondverhaal of de geschiedenis van een persoon, personage of situatie.',
+   voorbeeld:'Wat is de lore van die vete?',
+   herkomst:'Engels “lore”, overlevering.',
+   gewoon:'achtergrondverhaal'},
+  {cat:'memes-internet', woord:'Canon event', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een gebeurtenis in je leven die je “moest” meemaken en die bij je verhaal hoort, ook als het pijnlijk is.',
+   voorbeeld:'Je eerste liefdesverdriet is een canon event.',
+   herkomst:'Uit de film “Spider-Man: Across the Spider-Verse” (2023), over gebeurtenissen die vastliggen.',
+   gewoon:'onvermijdelijke gebeurtenis'},
+  {cat:'memes-internet', woord:'Main character', soort:'uitdrukking', pop:3,
+   betekenis:'Je gedragen alsof je de hoofdpersoon in een film bent: opvallend, zelfverzekerd. Ook “main character energy”.',
+   voorbeeld:'Ze liep binnen met main character energy.',
+   herkomst:'Engels “main character”, hoofdpersoon.',
+   gewoon:'hoofdpersoon-gevoel'},
+  {cat:'memes-internet', woord:'Side quest', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een kleine omweg of nevenactiviteit naast je hoofdtaak, vaak voor de leuk.',
+   voorbeeld:'Op weg naar huis deed ik een side quest bij de bakker.',
+   herkomst:'Engels, uit games waar “side quests” bijopdrachten zijn.',
+   gewoon:'bijopdracht'},
+  {cat:'memes-internet', woord:'Aura', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Je uitstraling: hoe cool, zelfverzekerd of indrukwekkend iemand overkomt.',
+   voorbeeld:'Hij heeft zoveel aura.',
+   herkomst:'Latijn “aura”, luchtstroom; hier via internettaal.',
+   gewoon:'uitstraling'},
+  {cat:'memes-internet', woord:'Aura points', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Denkbeeldige punten voor coole acties. Je kunt ze “winnen” of “verliezen”.',
+   voorbeeld:'Plus duizend aura points voor jou!',
+   herkomst:'Zie aura; een grap uit meme-cultuur.',
+   gewoon:'punten voor coolheid'},
+  {cat:'memes-internet', woord:'Aura farming', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Bewust dingen doen om cool over te komen en zo “aura” te verdienen.',
+   voorbeeld:'Hij loopt expres langzaam binnen, pure aura farming.',
+   herkomst:'Zie aura.',
+   gewoon:'opzettelijk cool doen'},
+  {cat:'memes-internet', woord:'Crash out', soort:'werkwoord', pop:3,
+   betekenis:'Je controle verliezen en in een heftige emotionele uitbarsting of impulsieve keuze belanden, vaak na boosheid of verdriet.',
+   voorbeeld:'Na die ruzie had ze een complete crash out.',
+   herkomst:'Engels “to crash out”.',
+   gewoon:'de controle verliezen'},
+  {cat:'memes-internet', woord:'Lock in', soort:'uitdrukking', pop:3,
+   betekenis:'Je volledig concentreren en vastbesloten aan de slag gaan, bijvoorbeeld voor werk, studie of sport.',
+   voorbeeld:'Het is tentamenweek, ik moet echt locked in zijn.',
+   herkomst:'Engels “to lock in”, vastzetten.',
+   gewoon:'volle concentratie'},
+  {cat:'memes-internet', woord:'Lock in era', soort:'uitdrukking', pop:2,
+   betekenis:'Een periode waarin je je helemaal op je doelen richt en afleiding vermijdt.',
+   voorbeeld:'Ik zit in mijn lock in era voor mijn examens.',
+   herkomst:'Zie lock in; “era” komt uit meme-cultuur, waar je een periode een naam geeft.',
+   gewoon:'periode van volle focus'},
+  {cat:'memes-internet', woord:'Aesthetic', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een bepaalde sfeer of stijl in beeld, kleur, kleding en inrichting, zoals “cottagecore” of “dark academia”. Ook bijvoeglijk: mooi om te zien.',
+   voorbeeld:'Haar kamer is zo aesthetic.',
+   herkomst:'Engels “aesthetic”, esthetisch.',
+   gewoon:'stijl, sfeer'},
+  {cat:'memes-internet', woord:'Glow up', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een flinke verbetering in je uiterlijk of in hoe je je voelt, of in je leven in het algemeen.',
+   voorbeeld:'Ze heeft een enorme glow up gehad.',
+   herkomst:'Engels “to glow up”.',
+   gewoon:'flinke verbetering'},
+  {cat:'memes-internet', woord:'Glow down', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Het tegenovergestelde van een glow up: je ziet er minder goed uit dan eerder, of het gaat slechter met je.',
+   voorbeeld:'Sinds hij stopte met sporten is het een glow down.',
+   herkomst:'Engels.',
+   gewoon:'achteruitgang'},
+  {cat:'memes-internet', woord:'Makeover', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Je uiterlijk of een ruimte veranderen, zoals een nieuw kapsel, andere kleren of een opgeknapte kamer.',
+   voorbeeld:'Ze gaf zichzelf een complete makeover.',
+   herkomst:'Engels “makeover”.',
+   gewoon:'verandering van uiterlijk'},
+  {cat:'memes-internet', woord:'Selfcare', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Goed voor jezelf zorgen: rust nemen, gezond eten, ontspannen, dingen doen die je goed voelen.',
+   voorbeeld:'Zondag is mijn selfcare-dag.',
+   herkomst:'Engels “self-care”.',
+   gewoon:'goed voor jezelf zorgen'},
+  {cat:'memes-internet', woord:'Routine', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vaste volgorde van handelingen, zoals een ochtendroutine of skincare-routine. Op sociale media vaak als filmpje (“my morning routine”).',
+   voorbeeld:'Mijn ochtendroutine begint met koffie.',
+   herkomst:'Frans “routine”, gebaande weg.',
+   gewoon:'vaste gewoonte'},
+  {cat:'memes-internet', woord:'Gymrat', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die heel veel in de sportschool traint.',
+   voorbeeld:'Hij is een echte gymrat.',
+   herkomst:'Engels “gym rat”.',
+   gewoon:'fanatieke sporter'},
+  {cat:'memes-internet', woord:'Bulk', soort:'werkwoord', pop:2,
+   betekenis:'Bewust meer eten en trainen om spiermassa op te bouwen.',
+   voorbeeld:'Ik ben aan het bulken.',
+   herkomst:'Engels “bulk”, omvang.',
+   gewoon:'spiermassa opbouwen'},
+  {cat:'memes-internet', woord:'Cut', soort:'werkwoord', pop:2,
+   betekenis:'Een periode van minder eten en trainen om vet kwijt te raken en spieren zichtbaar te maken, vaak na een bulk.',
+   voorbeeld:'Na de zomer ga ik cutten.',
+   herkomst:'Engels “cut”, snijden.',
+   gewoon:'vet kwijtraken'},
+  {cat:'memes-internet', woord:'PR', soort:'afkorting', pop:2,
+   betekenis:'“Personal record”: je beste prestatie tot nu toe, zoals het zwaarste gewicht dat je ooit hebt getild. Let op: PR betekent ook “public relations”.',
+   voorbeeld:'Ik haalde vandaag een nieuw PR op bankdrukken.',
+   herkomst:'Engels “personal record”.',
+   gewoon:'persoonlijk record'},
+  {cat:'memes-internet', woord:'Pump', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Het strakke, gespannen gevoel in je spieren na training, doordat ze vol bloed zitten. Ook: energie of hype.',
+   voorbeeld:'Ik heb een goede pump.',
+   herkomst:'Engels “pump”, pompen.',
+   gewoon:'spiergevoel na training'},
+  {cat:'memes-internet', woord:'Gains', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Spiergroei of vooruitgang door training. Ook figuurlijk: winst.',
+   voorbeeld:'Dankzij deze trainingen komen de gains.',
+   herkomst:'Engels “gain”, winst.',
+   gewoon:'vooruitgang, spiergroei'},
+  {cat:'memes-internet', woord:'Swole', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Heel gespierd.',
+   voorbeeld:'Hij is zo swole geworden.',
+   herkomst:'Engels, vervorming van “swollen”.',
+   gewoon:'gespierd'},
+  {cat:'memes-internet', woord:'Sneakerhead', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die zeldzame sneakers verzamelt of er veel van weet.',
+   voorbeeld:'Mijn broer is een echte sneakerhead.',
+   herkomst:'Engels “sneaker” en “head”.',
+   gewoon:'sneakerverzamelaar'},
+  {cat:'memes-internet', woord:'Cop', soort:'werkwoord', pop:2,
+   betekenis:'Iets kopen of bemachtigen, vooral schoenen en kleding die snel uitverkocht zijn.',
+   voorbeeld:'Ik heb die sneakers gecopt!',
+   herkomst:'Engels “to cop”, pakken.',
+   gewoon:'scoren, kopen'},
+  {cat:'memes-internet', woord:'Drop', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een nieuwe collectie of product dat op een bepaald moment verkrijgbaar wordt, bijvoorbeeld sneakers of kleding, vaak in beperkte oplage.',
+   voorbeeld:'De nieuwe drop is om twaalf uur online.',
+   herkomst:'Engels “drop”, laten vallen.',
+   gewoon:'nieuwe uitgave'},
+  {cat:'memes-internet', woord:'Sold out', soort:'uitdrukking', pop:3,
+   betekenis:'Uitverkocht: er is niets meer van over.',
+   voorbeeld:'De sneakers waren binnen een minuut sold out.',
+   herkomst:'Engels “sold out”.',
+   gewoon:'uitverkocht'},
+  {cat:'memes-internet', woord:'Drip check', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Het beoordelen van iemands kleding en stijl: hoe goed zit je erbij? Zie ook drip.',
+   voorbeeld:'Tijd voor een drip check, wat heb je aan?',
+   herkomst:'Zie drip.',
+   gewoon:'stijlcontrole'},
+  {cat:'memes-internet', woord:'Minimalist', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Een stijl met weinig spullen, strakke vormen en kalme kleuren. Ook een levensstijl: bewust weinig bezitten.',
+   voorbeeld:'Zijn kamer is heel minimalistisch.',
+   herkomst:'Engels “minimalist”.',
+   gewoon:'sober en simpel'},
+  {cat:'memes-internet', woord:'Vintage', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Oude kleding, spullen of stijl uit een eerder tijdperk, vaak tweedehands en juist gewild.',
+   voorbeeld:'Ik kocht een vintage jas.',
+   herkomst:'Engels “vintage”, oorspronkelijk wijnoogst.',
+   gewoon:'oud en gewild'},
+  {cat:'memes-internet', woord:'Oversized', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Kleren die expres veel te groot zitten, zoals een wijde trui.',
+   voorbeeld:'Ik draag graag oversized truien.',
+   herkomst:'Engels “oversized”.',
+   gewoon:'extra ruim'},
+  {cat:'memes-internet', woord:'Baggy', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Wijd en los zittend, vooral over broeken.',
+   voorbeeld:'Hij draagt baggy jeans.',
+   herkomst:'Engels “baggy”, slobberig.',
+   gewoon:'wijd en slobberig'},
+  {cat:'memes-internet', woord:'Streetwear', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Casual kleding gebaseerd op skate-, hiphop- en straatcultuur, zoals hoodies en sneakers.',
+   voorbeeld:'Hij draagt alleen streetwear.',
+   herkomst:'Engels “street” en “wear”.',
+   gewoon:'straatmode'},
+  {cat:'memes-internet', woord:'Designer', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Dure merkkleding of tassen van bekende modehuizen. Ook: de ontwerper zelf.',
+   voorbeeld:'Haar tas is designer.',
+   herkomst:'Engels “designer”, ontwerper.',
+   gewoon:'merkkleding'},
+  {cat:'memes-internet', woord:'Dupe', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een goedkope kopie of alternatief van een duur product, vaak make-up of kleding.',
+   voorbeeld:'Deze parfum is een dupe van een duur merk.',
+   herkomst:'Engels “duplicate”, ingekort.',
+   gewoon:'goedkope kopie'},
+  {cat:'memes-internet', woord:'Authentic', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Echt, eerlijk, jezelf; of een echt product (niet nep). Op sociale media zegt men dat influencers “authentic” moeten zijn.',
+   voorbeeld:'Ik hou van mensen die authentic zijn.',
+   herkomst:'Engels “authentic”, echt.',
+   gewoon:'echt, oprecht'},
+  {cat:'memes-internet', woord:'Fake', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Nep of onoprecht: niet echt gemeend of niet het echte product.',
+   voorbeeld:'Zijn glimlach was fake.',
+   herkomst:'Engels “fake”.',
+   gewoon:'nep, onecht'},
+  {cat:'memes-internet', woord:'Trendsetter', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die een nieuwe mode of trend start, die anderen daarna overnemen.',
+   voorbeeld:'Zij is de trendsetter van de klas.',
+   herkomst:'Engels “trendsetter”.',
+   gewoon:'trendbepaler'},
+  {cat:'memes-internet', woord:'Influenced', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Beïnvloed door wat influencers of anderen online laten zien, waardoor je iets gaat kopen of doen.',
+   voorbeeld:'Ik ben totaal influenced en wil die tas ook.',
+   herkomst:'Engels “influenced”, beïnvloed.',
+   gewoon:'beïnvloed'},
+  {cat:'memes-internet', woord:'JOMO', soort:'afkorting', pop:2,
+   betekenis:'“Joy of missing out”: het plezier van thuisblijven en dingen missen, tegenover FOMO.',
+   voorbeeld:'Dit weekend heb ik JOMO.',
+   herkomst:'Engels “joy of missing out”.',
+   gewoon:'blij zijn dat je thuisblijft'},
+  {cat:'memes-internet', woord:'Digital detox', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een periode zonder telefoon, sociale media en schermen om tot rust te komen.',
+   voorbeeld:'Ik doe een weekendje digital detox.',
+   herkomst:'Engels “digital detox”, digitale ontgifting.',
+   gewoon:'schermvrije periode'},
+  {cat:'memes-internet', woord:'Productivity', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Efficiënt veel gedaan krijgen. Op sociale media delen mensen tips en routines om productiever te zijn.',
+   voorbeeld:'Productivity-filmpjes geven me motivatie.',
+   herkomst:'Engels “productivity”, productiviteit.',
+   gewoon:'productiviteit'},
+  {cat:'memes-internet', woord:'Soft life', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een rustig en comfortabel leven met zo weinig mogelijk stress, met aandacht voor rust en genot in plaats van hard werken.',
+   voorbeeld:'Ik kies voor de soft life.',
+   herkomst:'Engels “soft life”.',
+   gewoon:'rustig en comfortabel leven'},
+  {cat:'memes-internet', woord:'Manifesteren', soort:'werkwoord', pop:2,
+   betekenis:'Geloven dat je iets kunt bereiken door er sterk aan te denken, het op te schrijven of uit te spreken. Wetenschappelijk bewijs dat dit werkt ontbreekt.',
+   voorbeeld:'Ik manifesteer een goed cijfer.',
+   herkomst:'Engels “to manifest”, tot uiting brengen.',
+   gewoon:'wensen laten uitkomen door erin te geloven'},
+  {cat:'memes-internet', woord:'Grindset', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een denkwijze van keihard werken om rijk of succesvol te worden. Wordt vaak met een knipoog gebruikt.',
+   voorbeeld:'Hij staat om vijf uur op voor zijn grindset.',
+   herkomst:'Engels “grind” en “mindset”.',
+   gewoon:'hard-werken-denkwijze'},
+
+  /* ---------- Reacties & uitroepen ---------- */
+  {cat:'reacties', woord:'No cap', soort:'uitdrukking', pop:3,
+   betekenis:'Zonder te liegen. “Cap” betekent leugen of overdrijving, dus “no cap” is: echt waar.',
+   voorbeeld:'Die pizza was de beste ooit, no cap.',
+   herkomst:'Amerikaanse straattaal, via sociale media wereldwijd verspreid.',
+   gewoon:'echt waar, zonder overdrijven'},
+  {cat:'reacties', woord:'Sus', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Verdacht of niet te vertrouwen. Populair geworden door de game Among Us.',
+   voorbeeld:'Waarom reageert hij niet? Beetje sus.',
+   herkomst:'Afkorting van het Engelse “suspicious”.',
+   gewoon:'verdacht, niet pluis'},
+  {cat:'reacties', woord:'Slay', soort:'werkwoord', pop:3,
+   betekenis:'Iets heel goed doen, er geweldig uitzien of indruk maken. Ook te gebruiken als uitroep om iemand te complimenteren.',
+   voorbeeld:'Je presentatie was perfect. Slay!',
+   herkomst:'Engels “to slay” (verslaan). Gebruikt als compliment in onder meer de Amerikaanse ballroomcultuur.',
+   gewoon:'geweldig gedaan'},
+  {cat:'reacties', woord:'Bruh', soort:'uitroep', pop:3,
+   betekenis:'Uitroep van ongeloof, teleurstelling of verbazing.',
+   voorbeeld:'Bruh, ik ben mijn sleutels alweer kwijt.',
+   herkomst:'Afgeleid van “bro”, broer.',
+   gewoon:'ach nee, serieus?'},
+  {cat:'reacties', woord:'Cringe', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Gênant, pijnlijk om te zien of te horen. Het gevoel dat je je schaamt voor iemand anders.',
+   voorbeeld:'Mijn oude foto’s van vroeger zijn zo cringe.',
+   herkomst:'Engels “to cringe”, ineenkrimpen van schaamte.',
+   gewoon:'gênant'},
+  {cat:'reacties', woord:'Vibe', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De sfeer of het gevoel dat iets of iemand uitstraalt.',
+   voorbeeld:'Dit café heeft echt een goede vibe.',
+   herkomst:'Engels, kort voor “vibrations”.',
+   gewoon:'sfeer'},
+  {cat:'reacties', woord:'Chill', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Rustig, ontspannen, prima. Als werkwoord: “chillen” is lekker niets doen.',
+   voorbeeld:'We gaan vanavond lekker chillen.',
+   herkomst:'Engels “to chill”, afkoelen.',
+   gewoon:'ontspannen'},
+  {cat:'reacties', woord:'Lit', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Geweldig, spannend of heel gezellig, vaak over een feest.',
+   voorbeeld:'Het feest gisteren was echt lit.',
+   herkomst:'Engels, uit de Amerikaanse straattaal.',
+   gewoon:'geweldig, supergezellig'},
+  {cat:'reacties', woord:'Bro what', soort:'uitroep', pop:2,
+   betekenis:'Uitroep van ongeloof: wat zeg je nou?',
+   voorbeeld:'Bro what, dat meen je niet.',
+   herkomst:'Engels “bro what”.',
+   gewoon:'wat zeg je nou?'},
+  {cat:'reacties', woord:'Gah dayum', soort:'uitroep', pop:2,
+   betekenis:'Uitroep van verbazing of bewondering, een verbastering van “goddamn”.',
+   voorbeeld:'Gah dayum, wat een goal!',
+   herkomst:'Engels “goddamn”, met een uitgerekte uitspraak.',
+   gewoon:'verdorie'},
+  {cat:'reacties', woord:'Nah', soort:'uitroep', pop:3,
+   betekenis:'Nee, laat maar.',
+   voorbeeld:'Nah, dat ga ik niet doen.',
+   herkomst:'Engels “nah”, informeel voor “no”.',
+   gewoon:'nee'},
+  {cat:'reacties', woord:'Yessir', soort:'uitroep', pop:2,
+   betekenis:'Enthousiaste bevestiging: ja hoor, komt eraan.',
+   voorbeeld:'Yessir, ik ben er over tien minuten.',
+   herkomst:'Engels “yes sir”.',
+   gewoon:'zeker'},
+  {cat:'reacties', woord:'Frfr', soort:'afkorting', pop:2,
+   betekenis:'“For real for real”: nadruk op echt waar.',
+   voorbeeld:'Dat was frfr de beste dag.',
+   herkomst:'Engels “for real for real”.',
+   gewoon:'echt echt waar'},
+  {cat:'reacties', woord:'Ong', soort:'afkorting', pop:2,
+   betekenis:'“On God”: ik zweer het.',
+   voorbeeld:'Ong, ik zag hem er echt.',
+   herkomst:'Engels “on God”.',
+   gewoon:'ik zweer het'},
+  {cat:'reacties', woord:'Istg', soort:'afkorting', pop:2,
+   betekenis:'“I swear to God”: ik zweer het, ook gebruikt bij ergernis.',
+   voorbeeld:'Istg, als je dat nog een keer doet...',
+   herkomst:'Engels “I swear to God”.',
+   gewoon:'ik zweer het'},
+  {cat:'reacties', woord:'Wtf', soort:'uitroep', pop:3,
+   betekenis:'“What the fuck”: uitroep van verbazing of boosheid. Grof taalgebruik.',
+   voorbeeld:'Wtf, waarom is het zo duur?',
+   herkomst:'Engels.',
+   gewoon:'wat is dit nou'},
+  {cat:'reacties', woord:'Lmao', soort:'afkorting', pop:3,
+   betekenis:'Letterlijk “laughing my ass off”, dus: heel hard lachen. Grof taalgebruik.',
+   voorbeeld:'Lmao, dat filmpje is geweldig.',
+   herkomst:'Engels.',
+   gewoon:'erg hard lachen'},
+  {cat:'reacties', woord:'LMFAO', soort:'afkorting', pop:2,
+   betekenis:'Sterkere variant van lmao: “laughing my fucking ass off”. Grof taalgebruik.',
+   voorbeeld:'LMFAO, ik kan niet meer.',
+   herkomst:'Engels.',
+   gewoon:'je kapot lachen'},
+  {cat:'reacties', woord:'Rofl', soort:'afkorting', pop:2,
+   betekenis:'“Rolling on the floor laughing”: zo hard lachen dat je over de grond rolt.',
+   voorbeeld:'Rofl, dat was zo grappig.',
+   herkomst:'Engels.',
+   gewoon:'schaterlachen'},
+  {cat:'reacties', woord:'Omg', soort:'uitroep', pop:3,
+   betekenis:'“Oh my God”: uitroep van verbazing, schrik of enthousiasme.',
+   voorbeeld:'Omg, ik heb het gehaald!',
+   herkomst:'Engels “oh my God”.',
+   gewoon:'o mijn God'},
+  {cat:'reacties', woord:'Blud', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Aanspreekvorm voor een vriend, vooral uit Brits straatspraak.',
+   voorbeeld:'Blud, wat doe je nou?',
+   herkomst:'Engels (Londen), naar “blood”, bloedbroeder.',
+   gewoon:'vriend'},
+  {cat:'reacties', woord:'Twin fr', soort:'uitdrukking', pop:2,
+   betekenis:'“Twin” is een vriend als een tweelingbroer, “fr” betekent echt. Je zegt het tegen iemand die dicht bij je staat, of om iets te benadrukken.',
+   voorbeeld:'Twin fr, dat was echt gaaf.',
+   herkomst:'Zie twin en fr.',
+   gewoon:'vriend, echt waar'},
+  {cat:'reacties', woord:'Wild', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Gek, bizar of heftig, op een goede of slechte manier.',
+   voorbeeld:'Dat is echt wild.',
+   herkomst:'Engels “wild”.',
+   gewoon:'gek, bizar'},
+  {cat:'reacties', woord:'Crazy', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Gek of ongelooflijk. Ook uitroep van verbazing.',
+   voorbeeld:'Crazy, dat verwachtte ik niet.',
+   herkomst:'Engels “crazy”.',
+   gewoon:'ongelooflijk'},
+  {cat:'reacties', woord:'Insane', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Heel erg: ongelooflijk goed of ongelooflijk slecht, afhankelijk van de zin.',
+   voorbeeld:'Dat doelpunt was insane.',
+   herkomst:'Engels “insane”, krankzinnig.',
+   gewoon:'waanzinnig'},
+  {cat:'reacties', woord:'Unhinged', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Wild en ongeremd, los van de gewone regels, vaak op een grappige manier.',
+   voorbeeld:'Zijn grappen zijn echt unhinged.',
+   herkomst:'Engels “unhinged”, uit de scharnieren.',
+   gewoon:'ongeremd'},
+  {cat:'reacties', woord:'Awkward', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Ongemakkelijk of onhandig; een situatie waarin niemand weet wat hij moet zeggen.',
+   voorbeeld:'Dat was echt awkward.',
+   herkomst:'Engels “awkward”.',
+   gewoon:'ongemakkelijk'},
+  {cat:'reacties', woord:'Embarrassing', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Gênant, om je voor te schamen.',
+   voorbeeld:'Mijn foto’s van toen zijn embarrassing.',
+   herkomst:'Engels “embarrassing”.',
+   gewoon:'gênant'},
+  {cat:'reacties', woord:'Iconic', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Zo bijzonder en onvergetelijk dat het een symbool wordt. Als compliment.',
+   voorbeeld:'Die outfit is iconic.',
+   herkomst:'Engels “iconic”, afgeleid van “icoon”.',
+   gewoon:'onvergetelijk'},
+  {cat:'reacties', woord:'Legendary', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Geweldig, zo goed dat mensen het nog lang vertellen.',
+   voorbeeld:'Dat feest was legendary.',
+   herkomst:'Engels “legendary”, legendarisch.',
+   gewoon:'legendarisch'},
+  {cat:'reacties', woord:'Goated', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'De beste zijn die er is. Afgeleid van GOAT.',
+   voorbeeld:'Die keeper is goated.',
+   herkomst:'Zie GOAT.',
+   gewoon:'de beste'},
+  {cat:'reacties', woord:'GOAT', soort:'afkorting', pop:3,
+   betekenis:'“Greatest of all time”: de allerbeste van alle tijden. Ook letterlijk “geit”.',
+   voorbeeld:'Messi is voor veel mensen de GOAT.',
+   herkomst:'Engels “greatest of all time”.',
+   gewoon:'de grootste aller tijden'},
+  {cat:'reacties', woord:'Peak', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Het hoogtepunt: als iets geweldig is. Kan ook ironisch bedoeld zijn.',
+   voorbeeld:'Dit is peak televisie.',
+   herkomst:'Engels “peak”, piek.',
+   gewoon:'topniveau'},
+  {cat:'reacties', woord:'Valid', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Terecht, begrijpelijk of goed. Je zegt “valid” als je iemands mening of keuze steunt.',
+   voorbeeld:'Dat is valid, ik zou hetzelfde doen.',
+   herkomst:'Engels “valid”, geldig.',
+   gewoon:'begrijpelijk, terecht'},
+  {cat:'reacties', woord:'Wasted', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Dronken, of zo moe dat je nergens meer toe komt. Ook: verspild.',
+   voorbeeld:'Ik was totaal wasted na het feest.',
+   herkomst:'Engels “wasted”, verspild.',
+   gewoon:'dronken, uitgeput'},
+  {cat:'reacties', woord:'Flop', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een mislukking: een plan, film of grap die niet werkt.',
+   voorbeeld:'Zijn nieuwe nummer was een flop.',
+   herkomst:'Engels “flop”, neerploffen.',
+   gewoon:'mislukking'},
+  {cat:'reacties', woord:'Humble', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Bescheiden en nederig. In internetgrappen ook: iemand die op zijn nummer wordt gezet (“humbled”).',
+   voorbeeld:'Hij is zo humble, hij praat nooit over zichzelf.',
+   herkomst:'Engels “humble”.',
+   gewoon:'bescheiden'},
+  {cat:'reacties', woord:'Petty', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Kleinzielig of wraakzuchtig over iets onbelangrijks, soms grappig bedoeld.',
+   voorbeeld:'Hij verstopte haar oplader, zo petty.',
+   herkomst:'Engels “petty”, klein.',
+   gewoon:'kleinzielig'},
+  {cat:'reacties', woord:'Moody', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Humeurig of wisselvallig in je stemming.',
+   voorbeeld:'Ze is vandaag een beetje moody.',
+   herkomst:'Engels “moody”.',
+   gewoon:'humeurig'},
+  {cat:'reacties', woord:'Vibe check', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een grapje of testje om te zien of iemand de goede sfeer heeft: wie er “niet doorheen komt”, heeft een slechte uitstraling.',
+   voorbeeld:'Vibe check: wie heeft er zin in pizza?',
+   herkomst:'Zie vibe.',
+   gewoon:'sfeertest'},
+  {cat:'reacties', woord:'Mood', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Zeg je “mood” bij iets, dan herken je het gevoel of de situatie.',
+   voorbeeld:'Een hele dag slapen? Mood.',
+   herkomst:'Engels “mood”, stemming.',
+   gewoon:'herkenbaar'},
+  {cat:'reacties', woord:'Relatable', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Herkenbaar: je denkt “dit gaat over mij”.',
+   voorbeeld:'Dat filmpje is zo relatable.',
+   herkomst:'Engels “relatable”.',
+   gewoon:'herkenbaar'},
+  {cat:'reacties', woord:'Literally', soort:'bijwoord', pop:3,
+   betekenis:'Letterlijk. Tegenwoordig vaak als versterker, ook als het niet echt letterlijk is.',
+   voorbeeld:'Ik ben literally dood van het lachen.',
+   herkomst:'Engels “literally”.',
+   gewoon:'echt, letterlijk'},
+  {cat:'reacties', woord:'Basically', soort:'bijwoord', pop:3,
+   betekenis:'Kortom, eigenlijk; om iets samen te vatten.',
+   voorbeeld:'Het is basically hetzelfde.',
+   herkomst:'Engels “basically”.',
+   gewoon:'kortom'},
+  {cat:'reacties', woord:'Apparently', soort:'bijwoord', pop:3,
+   betekenis:'Blijkbaar; je gebruikt het voor iets dat je pas hoorde.',
+   voorbeeld:'Apparently komt hij niet.',
+   herkomst:'Engels “apparently”.',
+   gewoon:'blijkbaar'},
+  {cat:'reacties', woord:'Obviously', soort:'bijwoord', pop:3,
+   betekenis:'Natuurlijk, vanzelfsprekend.',
+   voorbeeld:'Obviously ga ik mee.',
+   herkomst:'Engels “obviously”.',
+   gewoon:'natuurlijk'},
+  {cat:'reacties', woord:'Honestly', soort:'bijwoord', pop:3,
+   betekenis:'Eerlijk gezegd; om iets te benadrukken.',
+   voorbeeld:'Honestly, ik vond het best leuk.',
+   herkomst:'Engels “honestly”.',
+   gewoon:'eerlijk gezegd'},
+  {cat:'reacties', woord:'Somehow', soort:'bijwoord', pop:2,
+   betekenis:'Op de een of andere manier; je weet niet hoe iets kon gebeuren.',
+   voorbeeld:'Somehow haalde hij het toch.',
+   herkomst:'Engels “somehow”.',
+   gewoon:'op de een of andere manier'},
+  {cat:'reacties', woord:'Whatever', soort:'uitroep', pop:3,
+   betekenis:'Het maakt me niet uit, of: ik geef het op. Kan ook verwaand klinken.',
+   voorbeeld:'Whatever, doe maar wat je wilt.',
+   herkomst:'Engels “whatever”.',
+   gewoon:'het maakt niet uit'},
+  {cat:'reacties', woord:'Anyways', soort:'bijwoord', pop:3,
+   betekenis:'Hoe dan ook; je gebruikt het om van onderwerp te veranderen of terug te komen op je verhaal.',
+   voorbeeld:'Anyways, waar was ik gebleven?',
+   herkomst:'Engels “anyways”.',
+   gewoon:'hoe dan ook'},
+  {cat:'reacties', woord:'Facts', soort:'uitroep', pop:3,
+   betekenis:'Je geeft aan dat iets klopt. “Facts” betekent: precies, dat is waar.',
+   voorbeeld:'Het eten was te duur, facts.',
+   herkomst:'Engels “facts”, feiten.',
+   gewoon:'dat klopt'},
+  {cat:'reacties', woord:'Real', soort:'uitroep', pop:3,
+   betekenis:'Zeg je “real” op iemands uitspraak, dan zeg je dat het klopt of dat je het herkent.',
+   voorbeeld:'Dat is zo real.',
+   herkomst:'Engels “real”, echt.',
+   gewoon:'dat klopt'},
+  {cat:'reacties', woord:'Say less', soort:'uitdrukking', pop:2,
+   betekenis:'Je snapt het al, meer uitleg is niet nodig. Ook: afgesproken.',
+   voorbeeld:'Pizza vanavond? Say less.',
+   herkomst:'Engels “say less”, zeg minder.',
+   gewoon:'begrepen, zeker'},
+
+  /* ---------- Liefde & vriendschap ---------- */
+  {cat:'liefde-vriendschap', woord:'Ghosten', soort:'werkwoord', pop:3,
+   betekenis:'Plotseling alle contact verbreken zonder uitleg, bijvoorbeeld na het daten. Je verdwijnt zo stil als een geest.',
+   voorbeeld:'Na drie dates heeft hij me geghost.',
+   herkomst:'Engels “ghost”, geest.',
+   gewoon:'zonder woorden verdwijnen'},
+  {cat:'liefde-vriendschap', woord:'Rizz', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Charisma en flirtvaardigheid: hoe goed je iemand voor je kunt winnen. Oxford University Press koos “rizz” in 2023 tot woord van het jaar.',
+   voorbeeld:'Hij heeft veel rizz.',
+   herkomst:'Verkorting van het Engelse “charisma”.',
+   gewoon:'charme, flirtkunst'},
+  {cat:'liefde-vriendschap', woord:'Ick', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een plotselinge afkeer van iemand op wie je verliefd was, door iets kleins.',
+   voorbeeld:'Hij at pasta met een lepel en ik kreeg meteen de ick.',
+   herkomst:'Engels, een uitroep van afkeer.',
+   gewoon:'plotselinge afknapper'},
+  {cat:'liefde-vriendschap', woord:'Delulu', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Onrealistisch optimistisch: je gelooft dat iets gaat gebeuren terwijl dat niet erg waarschijnlijk is. Vaak grappig of liefdevol bedoeld.',
+   voorbeeld:'“Ik denk dat hij mij leuk vindt.” “Beetje delulu, hè.”',
+   herkomst:'Engels “delusional”, waanvoorstelling.',
+   gewoon:'wereldvreemd optimistisch'},
+  {cat:'liefde-vriendschap', woord:'Situationship', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iets tussen vriendschap en een relatie in, zonder duidelijke afspraken.',
+   voorbeeld:'We zijn niks officieel, het is meer een situationship.',
+   herkomst:'Engels, samengesteld uit “situation” en “relationship”.',
+   gewoon:'onduidelijke relatie'},
+  {cat:'liefde-vriendschap', woord:'Red flag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een waarschuwingssignaal in iemands gedrag dat je niet moet negeren.',
+   voorbeeld:'Hij praat slecht over al zijn exen. Dat is een red flag.',
+   herkomst:'Engels, letterlijk “rode vlag”.',
+   gewoon:'waarschuwingsteken'},
+  {cat:'liefde-vriendschap', woord:'Simpen', soort:'werkwoord', pop:1,
+   betekenis:'Te veel moeite doen voor iemand die je leuk vindt, zonder dat die persoon veel terugdoet.',
+   voorbeeld:'Hij zit al weken te simpen voor haar.',
+   herkomst:'Afgeleid van het Engelse “simp”.',
+   gewoon:'achter iemand aan hollen'},
+  {cat:'liefde-vriendschap', woord:'Crush', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand op wie je stiekem verliefd bent.',
+   voorbeeld:'Ze heeft een crush op de nieuwe jongen in de klas.',
+   herkomst:'Engels, letterlijk “verpletteren”.',
+   gewoon:'stille verliefdheid'},
+  {cat:'liefde-vriendschap', woord:'Talking stage', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'De fase waarin twee mensen elkaar leren kennen, appen en flirten, voordat het iets officieels is.',
+   voorbeeld:'We zitten nog in de talking stage.',
+   herkomst:'Engels “talking stage”.',
+   gewoon:'kennismakingsfase'},
+  {cat:'liefde-vriendschap', woord:'Flirten', soort:'werkwoord', pop:3,
+   betekenis:'Op een speelse, aantrekkelijke manier aandacht geven aan iemand die je leuk vindt.',
+   voorbeeld:'Hij zat de hele avond te flirten.',
+   herkomst:'Engels “to flirt”.',
+   gewoon:'speels aandacht geven'},
+  {cat:'liefde-vriendschap', woord:'Friendzone', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Als iemand je alleen als vriend ziet terwijl jij verliefd bent. Je zit “in de friendzone”.',
+   voorbeeld:'Ik zit al jaren in de friendzone.',
+   herkomst:'Engels “friend zone”.',
+   gewoon:'alleen als vriend gezien'},
+  {cat:'liefde-vriendschap', woord:'Lovebombing', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand in het begin overladen met aandacht, complimenten en cadeautjes om hem of haar snel aan je te binden. Het kan een teken van manipulatie zijn.',
+   voorbeeld:'Hij lovebombde haar en daarna werd hij kil.',
+   herkomst:'Engels “love bombing”.',
+   gewoon:'overspoelen met aandacht'},
+  {cat:'liefde-vriendschap', woord:'Breadcrumbing', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand af en toe een beetje aandacht geven zodat die hoop houdt, zonder dat je echt iets wilt.',
+   voorbeeld:'Hij stuurt af en toe een leuk berichtje, pure breadcrumbing.',
+   herkomst:'Engels “breadcrumbing”, broodkruimels strooien.',
+   gewoon:'kruimels aandacht geven'},
+  {cat:'liefde-vriendschap', woord:'Orbiting', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die niet meer met je praat, maar je berichten blijft liken en je verhalen bekijkt, alsof hij of zij om je heen cirkelt.',
+   voorbeeld:'Sinds hij me ghostte, is hij aan het orbiten.',
+   herkomst:'Engels “orbiting”, in een baan draaien.',
+   gewoon:'rondjes draaien in je buurt'},
+  {cat:'liefde-vriendschap', woord:'Bench’en', soort:'werkwoord', pop:1,
+   betekenis:'Iemand op de reservebank zetten: contact houden voor het geval je er later iets mee wilt, zonder echt te kiezen.',
+   voorbeeld:'Ze benchte hem terwijl ze met anderen date.',
+   herkomst:'Engels “to bench”, op de bank zetten.',
+   gewoon:'op de reservebank zetten'},
+  {cat:'liefde-vriendschap', woord:'Green flag', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een goed teken in iemands gedrag, het tegenovergestelde van een red flag.',
+   voorbeeld:'Hij luistert echt naar me, dat is een green flag.',
+   herkomst:'Engels “green flag”.',
+   gewoon:'goed teken'},
+  {cat:'liefde-vriendschap', woord:'Beige flag', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vreemde of saaie eigenschap die niet goed of slecht is, gewoon opvallend.',
+   voorbeeld:'Hij eet pizza met mayonaise, een beige flag.',
+   herkomst:'Engels; “beige” staat voor neutraal.',
+   gewoon:'rare eigenaardigheid'},
+  {cat:'liefde-vriendschap', woord:'Shippen', soort:'werkwoord', pop:2,
+   betekenis:'Wensen dat twee mensen, echt of verzonnen, een stel worden.',
+   voorbeeld:'Ik shipp die twee echt.',
+   herkomst:'Engels “to ship”, afgeleid van “relationship”.',
+   gewoon:'een stelletje wensen'},
+  {cat:'liefde-vriendschap', woord:'Shipper', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Iemand die een stelletje graag samen ziet.',
+   voorbeeld:'Ik ben een grote shipper van die twee.',
+   herkomst:'Zie shippen.',
+   gewoon:'fan van een stel'},
+  {cat:'liefde-vriendschap', woord:'Couple goals', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een koppel dat zo leuk is dat anderen zeggen: dat wil ik ook.',
+   voorbeeld:'Die twee zijn couple goals.',
+   herkomst:'Engels “couple goals”.',
+   gewoon:'voorbeeldstel'},
+  {cat:'liefde-vriendschap', woord:'Soulmate', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Iemand met wie je een heel diepe band voelt, vaak de grote liefde.',
+   voorbeeld:'Ik denk dat zij mijn soulmate is.',
+   herkomst:'Engels “soulmate”, zielsverwant.',
+   gewoon:'zielsverwant'},
+  {cat:'liefde-vriendschap', woord:'Love language', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De manier waarop iemand liefde het liefst geeft of ontvangt, zoals aandacht, aanraking of cadeautjes. Bekend door het boek “De vijf liefdestalen” van Gary Chapman.',
+   voorbeeld:'Mijn love language is samen tijd doorbrengen.',
+   herkomst:'Engels “love language”; het boek verscheen in 1992.',
+   gewoon:'liefdestaal'},
+  {cat:'liefde-vriendschap', woord:'First move', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De eerste stap zetten, bijvoorbeeld een berichtje sturen of een date voorstellen.',
+   voorbeeld:'Wie zet de first move?',
+   herkomst:'Engels “first move”.',
+   gewoon:'eerste stap'},
+  {cat:'liefde-vriendschap', woord:'Date', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een afspraakje met iemand die je leuk vindt. Als werkwoord: met iemand uitgaan.',
+   voorbeeld:'Ik heb vanavond een date.',
+   herkomst:'Engels “date”.',
+   gewoon:'afspraakje'},
+  {cat:'liefde-vriendschap', woord:'Rebound', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand met wie je een relatie begint vlak na een breuk, om het gemis op te vullen.',
+   voorbeeld:'Hij was haar rebound.',
+   herkomst:'Engels “rebound”, terugkaatsing.',
+   gewoon:'overbruggingsliefde'},
+  {cat:'liefde-vriendschap', woord:'Ex', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een voormalige vriend of vriendin. Meervoud: exen.',
+   voorbeeld:'Ik zag mijn ex op straat.',
+   herkomst:'Latijn “ex”, uit.',
+   gewoon:'ex-partner'},
+  {cat:'liefde-vriendschap', woord:'Break-up', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Het einde van een relatie.',
+   voorbeeld:'Na de break-up ging ze op reis.',
+   herkomst:'Engels “break-up”.',
+   gewoon:'verbreking'},
+  {cat:'liefde-vriendschap', woord:'Break-up era', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De periode na een breuk waarin je aan jezelf werkt of nieuwe dingen probeert.',
+   voorbeeld:'Ik zit in mijn break-up era en doe veel sport.',
+   herkomst:'Zie era bij lock in era.',
+   gewoon:'periode na een breuk'},
+  {cat:'liefde-vriendschap', woord:'Make-up', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'In een relatie: het goedmaken na een ruzie. Niet te verwarren met make-up als schmink.',
+   voorbeeld:'Na de ruzie volgde een make-up date.',
+   herkomst:'Engels “to make up”, het goedmaken.',
+   gewoon:'goedmaken'},
+  {cat:'liefde-vriendschap', woord:'Hard launch', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een relatie openlijk op sociale media aankondigen, bijvoorbeeld met een foto van jullie samen.',
+   voorbeeld:'Hij deed een hard launch met een foto op Instagram.',
+   herkomst:'Engels “hard launch”, naar de lancering van een product.',
+   gewoon:'relatie openlijk tonen'},
+  {cat:'liefde-vriendschap', woord:'Soft launch', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Subtiel laten zien dat je een relatie hebt, bijvoorbeeld met een foto van twee koffiekopjes zonder gezichten.',
+   voorbeeld:'Ze deed een soft launch met een foto van hun handen.',
+   herkomst:'Engels “soft launch”.',
+   gewoon:'relatie voorzichtig hinten'},
+  {cat:'liefde-vriendschap', woord:'Dating', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Op afspraakjes gaan om iemand te leren kennen, vaak via apps.',
+   voorbeeld:'Ik probeer dating via een app.',
+   herkomst:'Engels “dating”.',
+   gewoon:'afspraakjes maken'},
+  {cat:'liefde-vriendschap', woord:'Date night', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vaste avond voor een romantisch uitje met je partner.',
+   voorbeeld:'Vrijdag is onze date night.',
+   herkomst:'Engels “date night”.',
+   gewoon:'avondje samen uit'},
+  {cat:'liefde-vriendschap', woord:'Love story', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een liefdesverhaal.',
+   voorbeeld:'Hun love story begon op school.',
+   herkomst:'Engels “love story”.',
+   gewoon:'liefdesverhaal'},
+  {cat:'liefde-vriendschap', woord:'Heartbroken', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Met een gebroken hart: verdrietig na een breuk of afwijzing.',
+   voorbeeld:'Ik ben heartbroken.',
+   herkomst:'Engels “heartbroken”.',
+   gewoon:'gebroken hart'},
+  {cat:'liefde-vriendschap', woord:'Loyal', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Trouw en betrouwbaar naar vrienden of partner.',
+   voorbeeld:'Hij is zo loyal.',
+   herkomst:'Engels “loyal”.',
+   gewoon:'trouw'},
+  {cat:'liefde-vriendschap', woord:'Commitment', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De keuze om je echt aan een relatie of afspraak te binden.',
+   voorbeeld:'Hij is bang voor commitment.',
+   herkomst:'Engels “commitment”.',
+   gewoon:'toewijding'},
+  {cat:'liefde-vriendschap', woord:'Exclusive', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Je date alleen met elkaar, met niemand anders.',
+   voorbeeld:'We zijn exclusive.',
+   herkomst:'Engels “exclusive”.',
+   gewoon:'alleen met elkaar'},
+  {cat:'liefde-vriendschap', woord:'Flirtationship', soort:'zelfstandig naamwoord', pop:1,
+   betekenis:'Iets tussen flirten en een relatie in, zonder dat het officieel is.',
+   voorbeeld:'Dit is geen relatie, maar een flirtationship.',
+   herkomst:'Engels “flirt” en “relationship”.',
+   gewoon:'flirterige tussenfase'},
+  {cat:'liefde-vriendschap', woord:'Secret crush', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand op wie je stiekem verliefd bent, zonder dat iemand het weet.',
+   voorbeeld:'Hij is mijn secret crush.',
+   herkomst:'Engels “secret crush”.',
+   gewoon:'stiekeme verliefdheid'},
+  {cat:'liefde-vriendschap', woord:'Admire', soort:'werkwoord', pop:1,
+   betekenis:'Bewonderen: iemand met respect en waardering bekijken, soms uit de verte.',
+   voorbeeld:'Ik admire haar moed.',
+   herkomst:'Engels “to admire”.',
+   gewoon:'bewonderen'},
+  {cat:'liefde-vriendschap', woord:'Obsessed', soort:'bijvoeglijk naamwoord', pop:3,
+   betekenis:'Helemaal weg van iets of iemand. Als compliment of als grapje.',
+   voorbeeld:'Ik ben obsessed met dit liedje.',
+   herkomst:'Engels “obsessed”.',
+   gewoon:'helemaal weg van'},
+  {cat:'liefde-vriendschap', woord:'Down bad', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Hopeloos verliefd en bereid veel te doen voor iemand die weinig terugdoet.',
+   voorbeeld:'Hij is down bad voor haar.',
+   herkomst:'Engels “down bad”.',
+   gewoon:'wanhopig verliefd'},
+  {cat:'liefde-vriendschap', woord:'Simp', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die te veel moeite doet voor een crush zonder iets terug te krijgen. Zie ook simpen.',
+   voorbeeld:'Doe niet zo simp.',
+   herkomst:'Engels “simp”, vermoedelijk afgeleid van “simpleton”.',
+   gewoon:'iemand die te veel doet'},
+  {cat:'liefde-vriendschap', woord:'Thirsty', soort:'bijvoeglijk naamwoord', pop:2,
+   betekenis:'Te opdringerig op zoek naar aandacht of liefde, vooral online.',
+   voorbeeld:'Die reactie was zo thirsty.',
+   herkomst:'Engels “thirsty”, dorstig.',
+   gewoon:'wanhopig op aandacht'},
+  {cat:'liefde-vriendschap', woord:'Bae', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Schatje: koosnaam voor je partner.',
+   voorbeeld:'Ik ga met bae op vakantie.',
+   herkomst:'Engels, korte vorm van “babe”.',
+   gewoon:'schatje'},
+  {cat:'liefde-vriendschap', woord:'Boo', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Koosnaam voor je partner of schat.',
+   voorbeeld:'Hey boo, wat doe je?',
+   herkomst:'Engels “boo”, uit de Amerikaanse straattaal.',
+   gewoon:'schatje'},
+  {cat:'liefde-vriendschap', woord:'Hubby', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Koosnaam voor je man.',
+   voorbeeld:'Mijn hubby kookt vanavond.',
+   herkomst:'Engels “husband”, verkleinwoord.',
+   gewoon:'echtgenoot'},
+  {cat:'liefde-vriendschap', woord:'Wifey', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Koosnaam voor je vrouw of vriendin.',
+   voorbeeld:'Ik ga met mijn wifey winkelen.',
+   herkomst:'Engels “wife”.',
+   gewoon:'vrouw, vriendin'},
+  {cat:'liefde-vriendschap', woord:'My type', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Het soort mens waar je op valt.',
+   voorbeeld:'Hij is helemaal mijn type.',
+   herkomst:'Engels “my type”.',
+   gewoon:'wie je aantrekkelijk vindt'},
+  {cat:'liefde-vriendschap', woord:'Love at first sight', soort:'uitdrukking', pop:2,
+   betekenis:'Verliefd worden bij het allereerste zien.',
+   voorbeeld:'Het was liefde op het eerste gezicht, love at first sight.',
+   herkomst:'Engels “love at first sight”.',
+   gewoon:'liefde op het eerste gezicht'},
+  {cat:'liefde-vriendschap', woord:'Bestie', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Beste vriend of vriendin.',
+   voorbeeld:'Mijn bestie en ik gaan naar het concert.',
+   herkomst:'Engels, ingekort van “best friend”.',
+   gewoon:'beste vriend(in)'},
+  {cat:'liefde-vriendschap', woord:'Best bro', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Beste vriend, meestal tussen jongens.',
+   voorbeeld:'Hij is mijn best bro.',
+   herkomst:'Engels “best bro”.',
+   gewoon:'beste vriend'},
+  {cat:'liefde-vriendschap', woord:'Day one', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Vriend van het eerste uur: iemand die er altijd al was.',
+   voorbeeld:'Hij is mijn day one.',
+   herkomst:'Engels “day one”, dag één.',
+   gewoon:'vriend van het eerste uur'},
+  {cat:'liefde-vriendschap', woord:'Real one', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een echte, betrouwbare vriend op wie je kunt rekenen.',
+   voorbeeld:'Zij is een real one.',
+   herkomst:'Engels “real one”.',
+   gewoon:'echte vriend'},
+  {cat:'liefde-vriendschap', woord:'Homie', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Goede vriend uit je buurt of vriendengroep.',
+   voorbeeld:'Ik ga met mijn homies naar de stad.',
+   herkomst:'Engels “homie”, afgeleid van “homeboy”.',
+   gewoon:'vriend'},
+  {cat:'liefde-vriendschap', woord:'Twin', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Heel goede vriend of vriendin met wie je zoveel deelt dat jullie een tweeling lijken.',
+   voorbeeld:'Ze is mijn twin, we denken hetzelfde.',
+   herkomst:'Engels “twin”, tweeling.',
+   gewoon:'zielsverwante vriend'},
+  {cat:'liefde-vriendschap', woord:'Gang', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Je vriendengroep. In deze betekenis heeft het niets met criminele bendes te maken.',
+   voorbeeld:'Mijn gang gaat naar het festival.',
+   herkomst:'Engels “gang”, groep.',
+   gewoon:'vriendengroep'},
+  {cat:'liefde-vriendschap', woord:'Bro code', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Ongeschreven regels tussen vrienden, zoals dat je niet de ex van je vriend datet.',
+   voorbeeld:'Dat mag niet, dat is tegen de bro code.',
+   herkomst:'Engels “bro code”.',
+   gewoon:'regels tussen vrienden'},
+  {cat:'liefde-vriendschap', woord:'Girl code', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hetzelfde voor vriendinnen: ongeschreven regels, zoals geheimen bewaren.',
+   voorbeeld:'Dat vertel ik niet door, girl code.',
+   herkomst:'Engels “girl code”.',
+   gewoon:'regels tussen vriendinnen'},
+  {cat:'liefde-vriendschap', woord:'Ride or die', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vriend die door dik en dun achter je staat.',
+   voorbeeld:'Zij is mijn ride or die.',
+   herkomst:'Engels “ride or die”, letterlijk rijden of sterven.',
+   gewoon:'trouwe vriend'},
+  {cat:'liefde-vriendschap', woord:'Sidekick', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hulpje of vaste metgezel, zoals Robin bij Batman.',
+   voorbeeld:'Ik ben de sidekick van mijn zus.',
+   herkomst:'Engels “sidekick”.',
+   gewoon:'metgezel'},
+  {cat:'liefde-vriendschap', woord:'Wingman', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vriend die je helpt om indruk te maken op iemand die je leuk vindt.',
+   voorbeeld:'Mijn wingman praatte met haar vriendin.',
+   herkomst:'Engels “wingman”, vliegmaat.',
+   gewoon:'helper bij het versieren'},
+  {cat:'liefde-vriendschap', woord:'Third wheel', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De derde persoon bij een stel, die zich er een beetje buiten voelt.',
+   voorbeeld:'Ik voelde me een third wheel.',
+   herkomst:'Engels “third wheel”, derde wiel.',
+   gewoon:'de overbodige derde'},
+  {cat:'liefde-vriendschap', woord:'Trio', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een vriendengroep van drie.',
+   voorbeeld:'Wij zijn een trio.',
+   herkomst:'Italiaans “trio”, drie.',
+   gewoon:'groep van drie'},
+  {cat:'liefde-vriendschap', woord:'Friend group', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Je vaste groep vrienden.',
+   voorbeeld:'Onze friend group gaat samen op vakantie.',
+   herkomst:'Engels “friend group”.',
+   gewoon:'vriendengroep'},
+  {cat:'liefde-vriendschap', woord:'Hangout', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een plek of moment om gezellig rond te hangen met vrienden.',
+   voorbeeld:'Het park is onze vaste hangout.',
+   herkomst:'Engels “hangout”.',
+   gewoon:'ontmoetingsplek'},
+  {cat:'liefde-vriendschap', woord:'Linken', soort:'werkwoord', pop:3,
+   betekenis:'Afspreken, samen iets doen of elkaar ontmoeten.',
+   voorbeeld:'Zullen we vanavond linken?',
+   herkomst:'Engels “to link up”.',
+   gewoon:'afspreken'},
+  {cat:'liefde-vriendschap', woord:'Pull up', soort:'uitdrukking', pop:2,
+   betekenis:'Ergens opdagen of komen.',
+   voorbeeld:'Pull up bij mij thuis!',
+   herkomst:'Engels “pull up”, voorrijden.',
+   gewoon:'langskomen'},
+  {cat:'liefde-vriendschap', woord:'Slide through', soort:'uitdrukking', pop:2,
+   betekenis:'Even langskomen, vaak onverwacht.',
+   voorbeeld:'Ik slide vanavond even through.',
+   herkomst:'Engels “slide through”.',
+   gewoon:'langskomen'},
+  {cat:'liefde-vriendschap', woord:'Catch up', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Bijpraten: elkaar vertellen wat er sinds de laatste keer is gebeurd.',
+   voorbeeld:'Laten we binnenkort een catch up doen.',
+   herkomst:'Engels “to catch up”, inhalen.',
+   gewoon:'bijpraten'},
+  {cat:'liefde-vriendschap', woord:'Viben', soort:'werkwoord', pop:2,
+   betekenis:'Ontspannen genieten van de sfeer, vaak met muziek.',
+   voorbeeld:'We zaten lekker te viben.',
+   herkomst:'Engels “to vibe”.',
+   gewoon:'genieten van de sfeer'},
+  {cat:'liefde-vriendschap', woord:'Matchen', soort:'werkwoord', pop:3,
+   betekenis:'Wederzijds leuk gevonden worden, bijvoorbeeld op een datingapp. Ook: bij elkaar passen.',
+   voorbeeld:'We hebben gematcht op de app.',
+   herkomst:'Engels “to match”.',
+   gewoon:'een match maken'},
+  {cat:'liefde-vriendschap', woord:'Klikken', soort:'werkwoord', pop:3,
+   betekenis:'Het goed met elkaar kunnen vinden: je voelt direct een band.',
+   voorbeeld:'Wij klikten meteen.',
+   herkomst:'Nederlands, naar het geluid van een klik.',
+   gewoon:'het meteen goed kunnen vinden'},
+  {cat:'liefde-vriendschap', woord:'Loyaliteit', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Trouw aan vrienden of partner.',
+   voorbeeld:'Loyaliteit is voor mij het belangrijkste.',
+   herkomst:'Nederlands, naar het Engelse “loyalty”.',
+   gewoon:'trouw'},
+  {cat:'liefde-vriendschap', woord:'Supporten', soort:'werkwoord', pop:3,
+   betekenis:'Iemand steunen en aanmoedigen.',
+   voorbeeld:'Ik support mijn vriendin bij haar wedstrijd.',
+   herkomst:'Engels “to support”.',
+   gewoon:'steunen'},
+  {cat:'liefde-vriendschap', woord:'Back-up', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hulp of steun die je kunt inschakelen als dat nodig is.',
+   voorbeeld:'Als het misgaat, ben ik je back-up.',
+   herkomst:'Engels “back-up”.',
+   gewoon:'steun'},
+  {cat:'liefde-vriendschap', woord:'Ride along', soort:'uitdrukking', pop:1,
+   betekenis:'Meegaan met iemand, samen op pad.',
+   voorbeeld:'Ik ga mee, ride along!',
+   herkomst:'Engels “ride along”, meerijden.',
+   gewoon:'meegaan'},
+  {cat:'liefde-vriendschap', woord:'Inside joke', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een grapje dat alleen een kleine groep begrijpt door gedeelde ervaringen.',
+   voorbeeld:'Dat is een inside joke, je moest erbij zijn.',
+   herkomst:'Engels “inside joke”.',
+   gewoon:'grapje voor ingewijden'},
+  {cat:'liefde-vriendschap', woord:'Private joke', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Hetzelfde als een inside joke.',
+   voorbeeld:'Het is een private joke tussen ons.',
+   herkomst:'Engels “private joke”.',
+   gewoon:'grap onder ons'},
+  {cat:'liefde-vriendschap', woord:'Tea', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Roddel of nieuws, vooral over andere mensen.',
+   voorbeeld:'Ik heb tea!',
+   herkomst:'Engels “tea”; uit de Amerikaanse straattaal.',
+   gewoon:'roddel'},
+  {cat:'liefde-vriendschap', woord:'Spill the tea', soort:'uitdrukking', pop:3,
+   betekenis:'Vertel het roddelverhaal.',
+   voorbeeld:'Spill the tea, wat is er gebeurd?',
+   herkomst:'Engels “spill the tea”.',
+   gewoon:'vertel de roddel'},
+  {cat:'liefde-vriendschap', woord:'Gossip', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Roddelen of een roddel.',
+   voorbeeld:'Er is veel gossip op school.',
+   herkomst:'Engels “gossip”.',
+   gewoon:'roddel'},
+  {cat:'liefde-vriendschap', woord:'Drama', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Gedoe, ruzie of heftige emoties in je vriendengroep, vaak onnodig.',
+   voorbeeld:'Ik heb geen zin in drama.',
+   herkomst:'Grieks “drama”, handeling.',
+   gewoon:'gedoe'},
+  {cat:'liefde-vriendschap', woord:'Beef', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Ruzie of vete met iemand.',
+   voorbeeld:'Ze hebben al maanden beef.',
+   herkomst:'Engels “beef”; uit de Amerikaanse straattaal.',
+   gewoon:'ruzie'},
+  {cat:'liefde-vriendschap', woord:'No beef', soort:'uitdrukking', pop:2,
+   betekenis:'Geen ruzie; tussen ons is het goed.',
+   voorbeeld:'Geen zorgen, no beef.',
+   herkomst:'Engels “no beef”.',
+   gewoon:'geen ruzie'},
+  {cat:'liefde-vriendschap', woord:'Fake friend', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die zich als vriend voordoet maar niet echt om je geeft.',
+   voorbeeld:'Zij bleek een fake friend.',
+   herkomst:'Engels “fake friend”.',
+   gewoon:'valse vriend'},
+  {cat:'liefde-vriendschap', woord:'Real friendship', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een echte, eerlijke vriendschap.',
+   voorbeeld:'Dit is een real friendship.',
+   herkomst:'Engels “real friendship”.',
+   gewoon:'echte vriendschap'},
+  {cat:'liefde-vriendschap', woord:'Best friend energy', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'De sfeer die je voelt bij een beste vriend: vertrouwd, grappig, veilig.',
+   voorbeeld:'Die hond heeft best friend energy.',
+   herkomst:'Engels “best friend energy”.',
+   gewoon:'beste-vriendsfeer'},
+  {cat:'liefde-vriendschap', woord:'Hang out', soort:'werkwoord', pop:3,
+   betekenis:'Rondhangen met vrienden zonder echt plan.',
+   voorbeeld:'Zin om dit weekend te hang out?',
+   herkomst:'Engels “to hang out”.',
+   gewoon:'rondhangen'},
+  {cat:'liefde-vriendschap', woord:'Link-up', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een afspraak of ontmoeting.',
+   voorbeeld:'Link-up bij mij om acht uur.',
+   herkomst:'Engels “link up”.',
+   gewoon:'ontmoeting'},
+  {cat:'liefde-vriendschap', woord:'Reunion', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Een weerzien van oude vrienden of klasgenoten.',
+   voorbeeld:'Volgende week is de reunion.',
+   herkomst:'Engels “reunion”.',
+   gewoon:'weerzien'},
+  {cat:'liefde-vriendschap', woord:'Groupchat', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een gezamenlijk chatgesprek met meerdere mensen, bijvoorbeeld in WhatsApp.',
+   voorbeeld:'In de groupchat gaat het over het feest.',
+   herkomst:'Engels “group chat”.',
+   gewoon:'groepsapp'},
+  {cat:'liefde-vriendschap', woord:'Dry texter', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Iemand die kort en saai antwoordt (“ja”, “oké”) en het gesprek niet gaande houdt.',
+   voorbeeld:'Ze is een dry texter, ik weet nooit wat ze denkt.',
+   herkomst:'Engels “dry”, droog.',
+   gewoon:'iemand die droog appt'},
+  {cat:'liefde-vriendschap', woord:'Left on read', soort:'uitdrukking', pop:3,
+   betekenis:'Iemand leest je bericht maar antwoordt niet.',
+   voorbeeld:'Ik word steeds left on read.',
+   herkomst:'Engels “left on read”.',
+   gewoon:'gelezen maar niet beantwoord'},
+  {cat:'liefde-vriendschap', woord:'Left on delivered', soort:'uitdrukking', pop:2,
+   betekenis:'Je bericht is afgeleverd maar niet gelezen; je krijgt geen reactie.',
+   voorbeeld:'Ik ben left on delivered, hij is nog niet online geweest.',
+   herkomst:'Engels “left on delivered”.',
+   gewoon:'niet gelezen'},
+  {cat:'liefde-vriendschap', woord:'Double texting', soort:'zelfstandig naamwoord', pop:2,
+   betekenis:'Twee berichten achter elkaar sturen voordat de ander antwoordt, vaak gezien als te gretig.',
+   voorbeeld:'Ik probeer double texting te vermijden.',
+   herkomst:'Engels “double texting”.',
+   gewoon:'twee berichten achter elkaar'},
+  {cat:'liefde-vriendschap', woord:'Reply', soort:'zelfstandig naamwoord', pop:3,
+   betekenis:'Een antwoord op een bericht. Ook de knop waarmee je op een specifiek bericht reageert.',
+   voorbeeld:'Ik wacht nog op een reply.',
+   herkomst:'Engels “reply”.',
+   gewoon:'antwoord'},
+  {cat:'liefde-vriendschap', woord:'Best friend forever', soort:'uitdrukking', pop:2,
+   betekenis:'Beste vrienden voor altijd. Vaak afgekort tot BFF.',
+   voorbeeld:'Wij zijn best friends forever!',
+   herkomst:'Engels “best friend forever”.',
+   gewoon:'beste vrienden voor altijd'},
+];
+/* ===================== einde data ===================== */
+
+const SOORTEN = ['zelfstandig naamwoord','werkwoord','bijvoeglijk naamwoord','bijwoord','uitroep','uitdrukking','afkorting'];
+const POP_LABEL = {1:'Af en toe',2:'Regelmatig',3:'Heel vaak'};
+const NPAL = 6;
+
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const slugify = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+/* elke categorie krijgt automatisch een kleur uit het palet, in de volgorde van CATEGORIEEN */
+const catBy = {};
+CATEGORIEEN.forEach((c,i)=>{ catBy[c.slug]=c; c.n = i%NPAL+1; });
+const seen = {};
+WOORDEN.forEach((w,i)=>{
+  let id = w.cat+'-'+slugify(w.woord);
+  if(seen[id]){ seen[id]++; id += '-'+seen[id]; } else seen[id]=1;
+  w.id = id; w.order = i;
+  if(!catBy[w.cat] && window.console) console.warn('Woord zonder geldige categorie:', w.woord, w.cat);
+});
+function cv(n){ return '--c:var(--p'+n+');--ci:var(--p'+n+'i);--cs:var(--p'+n+'s)'; }
+function catStyle(slug){ const c=catBy[slug]; return cv(c?c.n:1); }
+const INK_STYLE = '--c:var(--ink);--ci:var(--bg);--cs:var(--surface)';
+
+function allWords(){ return WOORDEN; }
+function findWord(id){ return WOORDEN.find(w=>w.id===id); }
+
+const app = $('#app');
+const state = {view:'home',cat:null,q:'',sort:'az',soorten:new Set(),pop:0,catFilter:'',open:new Set()};
+let pendingOpen = null, carryQ = null, lastKey = '', spotTimer = null;
+
+function resetFilters(){state.q='';state.soorten=new Set();state.pop=0;state.catFilter='';}
+
+/* ---------- navigatie ---------- */
+function buildNav(){
+  $('#nav').innerHTML =
+    '<a href="#start" data-nav="home" style="'+INK_STYLE+'">Start</a>'+
+    CATEGORIEEN.map(c=>'<a href="#cat-'+esc(c.slug)+'" data-nav="cat-'+esc(c.slug)+'" style="'+cv(c.n)+'">'+esc(c.naam)+'</a>').join('')+
+    '<a href="#alle" data-nav="all" style="'+INK_STYLE+'">Alle woorden</a>';
+}
+function markNav(r){
+  const key = r.view==='home'?'home':r.view==='all'?'all':'cat-'+r.cat;
+  $$('#nav a').forEach(a=>{ if(a.dataset.nav===key){ a.setAttribute('aria-current','page'); a.scrollIntoView({block:'nearest',inline:'nearest'}); } else a.removeAttribute('aria-current'); });
+}
+function parseHash(){
+  const h = location.hash.replace(/^#/,'');
+  if(h==='alle') return {view:'all'};
+  if(h.indexOf('cat-')===0){const s=h.slice(4); if(catBy[s]) return {view:'cat',cat:s};}
+  return {view:'home'};
+}
+function goSearch(q){carryQ=q; if(location.hash==='#alle') renderRoute(); else location.hash='#alle';}
+function openWord(id){
+  const w=findWord(id); if(!w) return;
+  pendingOpen=id; state.open.add(id);
+  const target='#cat-'+w.cat;
+  if(!catBy[w.cat]){ return; }
+  if(location.hash===target) renderRoute(); else location.hash=target;
+}
+function randomWord(){ const ws=allWords().filter(w=>catBy[w.cat]); if(ws.length) openWord(ws[Math.floor(Math.random()*ws.length)].id); }
+
+function renderRoute(){
+  if(spotTimer){ clearInterval(spotTimer); spotTimer=null; }
+  const r = parseHash();
+  const key = r.view+':'+(r.cat||'');
+  const changed = key!==lastKey;
+  if(changed || pendingOpen || carryQ!==null) resetFilters();
+  if(changed){ state.open = new Set(pendingOpen?[pendingOpen]:[]); }
+  if(carryQ!==null){ state.q = carryQ; carryQ=null; }
+  lastKey = key;
+  state.view=r.view; state.cat=r.cat||null;
+  markNav(r);
+  if(r.view==='home') renderHome(); else renderListPage();
+  if(pendingOpen){
+    const id=pendingOpen; pendingOpen=null;
+    const el=document.getElementById('w-'+id);
+    if(el){ el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'}); el.classList.add('flash'); const b=$('.entry-btn',el); if(b) b.focus({preventScroll:true}); }
+  } else if(changed){
+    window.scrollTo(0,0);
+    const h=$('h1',app); if(h){h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});}
+  }
+}
+
+/* ---------- startpagina ---------- */
+function spotInner(w){
+  const c=catBy[w.cat];
+  return '<div class="spot-top"><span class="lab">Hoorde je dit al?</span>'+(c?'<span class="spot-cat">'+esc(c.naam)+'</span>':'')+'</div>'+
+    '<p class="spot-word">'+esc(w.woord)+'</p>'+
+    '<p class="spot-eq">betekent</p>'+
+    '<p class="spot-mean">'+esc(w.gewoon)+'</p>';
+}
+function initSpot(){
+  const el=$('#spot'); if(!el) return;
+  const pool = shuffle(WOORDEN.filter(w=>w.gewoon && catBy[w.cat]));
+  if(!pool.length){ el.hidden=true; return; }
+  const body=$('#spot-body'), open=$('#spot-open'), pauseBtn=$('#spot-pause');
+  let i=0, paused=false, hover=false;
+  function show(anim){
+    const w=pool[i%pool.length];
+    el.style.cssText = cv(catBy[w.cat].n);
+    body.innerHTML = spotInner(w);
+    open.dataset.open = w.id;
+    if(anim && !reduceMotion){ body.classList.remove('flip'); void body.offsetWidth; body.classList.add('flip'); }
+  }
+  show(false);
+  $('#spot-next').addEventListener('click',()=>{ i++; show(true); });
+  if(reduceMotion){ pauseBtn.remove(); return; }
+  pauseBtn.addEventListener('click',()=>{ paused=!paused; pauseBtn.setAttribute('aria-pressed',paused?'true':'false'); });
+  el.addEventListener('mouseenter',()=>{hover=true;});
+  el.addEventListener('mouseleave',()=>{hover=false;});
+  el.addEventListener('focusin',()=>{hover=true;});
+  el.addEventListener('focusout',()=>{hover=false;});
+  spotTimer = setInterval(()=>{ if(paused||hover||document.hidden) return; i++; show(true); },3800);
+}
+
+function renderHome(){
+  const words = allWords();
+  const tiles = CATEGORIEEN.map(c=>{
+    const ws = words.filter(w=>w.cat===c.slug);
+    const sample = ws.slice(0,3).map(w=>'<span class="tag">'+esc(w.woord)+'</span>').join('');
+    return '<a class="tile" href="#cat-'+esc(c.slug)+'" style="'+cv(c.n)+'"><span class="tile-letter" aria-hidden="true">'+esc(c.naam.charAt(0))+'</span>'+
+      '<span class="tile-count">'+ws.length+' woorden</span><h3>'+esc(c.naam)+'</h3><p>'+esc(c.omschrijving)+'</p>'+
+      '<span class="tile-words">'+sample+'</span></a>';
+  }).join('');
+  app.innerHTML =
+  '<section class="hero wrap">'+
+    '<div>'+
+     '<span class="lab">Woordenboek jongerentaal · '+words.length+' woorden</span>'+
+     '<h1>Hoorde je iets dat je <span class="hl">niet snapte?</span></h1>'+
+     '<p class="lead">Hier zoek je het op. Uitleg, voorbeelden en herkomst, voor iedereen die de kinderen of kleinkinderen wil begrijpen.</p>'+
+     '<form class="bigsearch" id="homesearch" role="search"><label class="sr" for="hq">Zoek een woord</label>'+
+       '<input id="hq" type="search" placeholder="Typ een woord, bijvoorbeeld cringe" autocomplete="off">'+
+       '<button class="btn" type="submit">Zoeken</button></form>'+
+     '<div class="try"><span class="lab">Probeer</span>'+
+       ['cringe','no cap','ghosten','rizz','wallah'].map(x=>'<button class="chip" type="button" data-search="'+esc(x)+'">'+esc(x)+'</button>').join('')+
+       '<button class="chip surprise" type="button" data-random>Verras me</button></div>'+
+    '</div>'+
+    '<div class="stage">'+
+     '<span class="shape s1" aria-hidden="true"></span><span class="shape s2" aria-hidden="true"></span><span class="shape s3" aria-hidden="true"></span>'+
+     '<div class="bubble young"><span class="who">Sam, 16</span>Die presentatie was echt <button class="w" type="button" data-open="reacties-cringe">cringe</button>, <button class="w" type="button" data-open="reacties-no-cap">no cap</button>.</div>'+
+     '<div class="bubble old"><span class="who">Opa</span>Wat zeg je nou? Ik snap er niks van.</div>'+
+     '<div class="spot" id="spot" role="group" aria-label="Woord in beeld">'+
+       '<div class="spot-body" id="spot-body"></div>'+
+       '<div class="spot-actions"><button class="btn ink small" id="spot-open" type="button" data-open="">Lees de uitleg</button>'+
+       '<button class="btn ghost small" id="spot-next" type="button">Volgend woord</button>'+
+       '<button class="btn ghost small" id="spot-pause" type="button" aria-pressed="false">Pauze</button></div>'+
+     '</div>'+
+    '</div>'+
+  '</section>'+
+  '<section class="section wrap"><h2 class="sec-title">Kies een categorie</h2><p class="sub">Elke categorie heeft een eigen kleur en een lijst met woorden. Klik op een woord voor betekenis, voorbeeld en herkomst.</p>'+
+    '<div class="tiles">'+tiles+'</div>'+
+    '<p><a class="btn ghost" href="#alle">Bekijk alle '+words.length+' woorden</a></p></section>'+
+  '<section class="section wrap"><h2 class="sec-title">Waarom verandert taal zo snel?</h2><div class="why">'+
+    '<div><h3>Veel leenwoorden uit het Engels</h3><p>Jongeren zien online dezelfde filmpjes, games en berichten als jongeren overal ter wereld. Daardoor nemen ze Engelse woorden snel over.</p></div>'+
+    '<div><h3>Subculturen worden gewoon</h3><p>Woorden uit gaming, hiphop en straattaal komen via TikTok en YouTube terecht bij een veel groter publiek.</p></div>'+
+    '<div><h3>Modewoorden komen en gaan</h3><p>Een woord kan in een paar maanden overal zijn en daarna weer verdwijnen. Dit woordenboek is dus een momentopname.</p></div>'+
+  '</div></section>';
+  $('#homesearch').addEventListener('submit',e=>{e.preventDefault(); goSearch($('#hq').value.trim());});
+  initSpot();
+}
+
+/* ---------- lijstpagina ---------- */
+function renderListPage(){
+  const isAll = state.view==='all';
+  const cat = isAll?null:catBy[state.cat];
+  const scope = isAll?allWords():allWords().filter(w=>w.cat===state.cat);
+  const soortenHere = SOORTEN.filter(s=>scope.some(w=>w.soort===s));
+  scope.forEach(w=>{ if(soortenHere.indexOf(w.soort)<0) soortenHere.push(w.soort); });
+  const title = isAll?'Alle woorden':cat.naam;
+  const desc = isAll?'Zoek door alle categorieën tegelijk.':cat.omschrijving;
+  const catOptions = CATEGORIEEN.map(c=>'<option value="'+esc(c.slug)+'">'+esc(c.naam)+'</option>').join('');
+
+  app.innerHTML =
+  '<div class="page" style="'+(isAll?INK_STYLE:cv(cat.n))+'">'+
+   '<section class="chead">'+
+     '<span class="shape sh1" aria-hidden="true"></span><span class="shape sh2" aria-hidden="true"></span><span class="shape sh3" aria-hidden="true"></span>'+
+     '<div class="wrap">'+
+      '<p class="crumbs"><a href="#start">Start</a> / '+esc(title)+'</p>'+
+      '<div class="chead-in"><div><h1>'+esc(title)+'</h1><p class="cdesc">'+esc(desc)+'</p></div>'+
+      '<div class="sticker" aria-hidden="true"><b>'+scope.length+'</b><span>woorden</span></div></div>'+
+     '</div>'+
+   '</section>'+
+   '<div class="wrap">'+
+    '<div class="toolpanel">'+
+     '<div class="tools">'+
+      '<div class="field search"><label class="lab" for="q">Zoeken</label><input class="input" id="q" type="search" placeholder="Zoek op woord, betekenis of voorbeeld" autocomplete="off"></div>'+
+      (isAll?'<div class="field"><label class="lab" for="catf">Categorie</label><select class="input" id="catf"><option value="">Alle categorieën</option>'+catOptions+'</select></div>':'')+
+      '<div class="field"><label class="lab" for="sort">Sorteren</label><select class="input" id="sort">'+
+         '<option value="az">A tot Z</option><option value="za">Z tot A</option><option value="pop">Meest gehoord eerst</option></select></div>'+
+      '<div class="field"><label class="lab" for="pop">Hoe vaak gehoord</label><select class="input" id="pop"><option value="0">Alles</option><option value="2">Regelmatig of vaker</option><option value="3">Alleen heel vaak</option></select></div>'+
+     '</div>'+
+     '<div class="chips" id="chips" role="group" aria-label="Filter op soort woord"><span class="lab">Soort</span>'+
+      soortenHere.map(s=>'<button type="button" class="chip" data-soort="'+esc(s)+'" aria-pressed="false">'+esc(s)+'</button>').join('')+'</div>'+
+     '<div class="bar"><span class="count" id="count" aria-live="polite"></span>'+
+      '<button class="btn ghost small" type="button" id="expand">Alles openen</button>'+
+      '<button class="btn ghost small" type="button" id="reset">Filters wissen</button></div>'+
+    '</div>'+
+    '<ul class="list" id="list"></ul>'+
+   '</div>'+
+  '</div>';
+
+  $('#sort').value = state.sort;
+  $('#q').value = state.q;
+  $('#pop').value = String(state.pop);
+  if(isAll) $('#catf').value = state.catFilter;
+  $$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed', state.soorten.has(b.dataset.soort)?'true':'false'));
+
+  $('#q').addEventListener('input',e=>{state.q=e.target.value; renderList();});
+  $('#sort').addEventListener('change',e=>{state.sort=e.target.value; renderList();});
+  $('#pop').addEventListener('change',e=>{state.pop=Number(e.target.value); renderList();});
+  if(isAll) $('#catf').addEventListener('change',e=>{state.catFilter=e.target.value; renderList();});
+  $('#chips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    const s=b.dataset.soort; if(state.soorten.has(s)) state.soorten.delete(s); else state.soorten.add(s);
+    b.setAttribute('aria-pressed', state.soorten.has(s)?'true':'false'); renderList();
+  });
+  $('#reset').addEventListener('click',()=>{resetFilters(); renderListPage(); });
+  $('#expand').addEventListener('click',()=>{
+    const items=$$('#list .entry'); if(!items.length) return;
+    const allOpen = items.every(li=>li.classList.contains('open'));
+    items.forEach(li=>setOpen(li,!allOpen));
+    $('#expand').textContent = allOpen?'Alles openen':'Alles sluiten';
+  });
+  $('#list').addEventListener('click',onListClick);
+  renderList();
+}
+
+function visibleWords(){
+  const isAll = state.view==='all';
+  let ws = allWords();
+  if(!isAll) ws = ws.filter(w=>w.cat===state.cat);
+  else if(state.catFilter) ws = ws.filter(w=>w.cat===state.catFilter);
+  const q = norm(state.q.trim());
+  if(q) ws = ws.filter(w=> norm([w.woord,w.betekenis,w.voorbeeld||'',w.gewoon||'',w.herkomst||''].join(' ')).indexOf(q)>=0 );
+  if(state.soorten.size) ws = ws.filter(w=>state.soorten.has(w.soort));
+  if(state.pop) ws = ws.filter(w=>w.pop>=state.pop);
+  const az=(a,b)=>a.woord.localeCompare(b.woord,'nl',{sensitivity:'base'});
+  const sorters={ az:az, za:(a,b)=>az(b,a), pop:(a,b)=>(b.pop-a.pop)||az(a,b) };
+  return ws.sort(sorters[state.sort]||az);
+}
+
+function hl(text,q){
+  q=q.trim(); if(!q) return esc(text);
+  const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  return String(text).split(re).map((p,i)=> i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+}
+
+function entryHtml(w,showCat){
+  const open = state.open.has(w.id);
+  const teaser = w.gewoon ? w.gewoon : (w.betekenis.length>90 ? w.betekenis.slice(0,88)+'…' : w.betekenis);
+  const dots = [1,2,3].map(n=>'<i class="'+(n<=w.pop?'on':'')+'"></i>').join('');
+  const label = POP_LABEL[w.pop]||POP_LABEL[2];
+  const c = catBy[w.cat];
+  const initial = String(w.woord||'?').trim().charAt(0).toUpperCase();
+  let panel = '<div class="f wide"><h3>Betekenis</h3><p class="big">'+hl(w.betekenis,state.q)+'</p></div>';
+  if(w.voorbeeld) panel += '<div class="f"><h3>Zo gebruik je het</h3><p class="ex">'+hl(w.voorbeeld,state.q)+'</p></div>';
+  if(w.gewoon) panel += '<div class="f"><h3>In gewoon Nederlands</h3><p class="gw">'+esc(w.gewoon)+'</p></div>';
+  if(w.herkomst) panel += '<div class="f"><h3>Herkomst</h3><p>'+esc(w.herkomst)+'</p></div>';
+  panel += '<div class="f"><h3>Hoe vaak hoor je het?</h3><p>'+esc(label)+'</p></div>';
+  if(showCat && c) panel += '<div class="f"><h3>Categorie</h3><p><a href="#cat-'+esc(c.slug)+'">'+esc(c.naam)+'</a></p></div>';
+  return '<li class="entry'+(open?' open':'')+'" id="w-'+esc(w.id)+'" data-id="'+esc(w.id)+'" style="'+catStyle(w.cat)+'">'+
+    '<h2><button class="entry-btn" type="button" aria-expanded="'+(open?'true':'false')+'" aria-controls="p-'+esc(w.id)+'">'+
+      '<span class="ebadge" aria-hidden="true">'+esc(initial)+'</span>'+
+      '<span class="wordblock"><span class="entry-word">'+hl(w.woord,state.q)+'</span>'+
+        '<span class="entry-soort"><span>'+esc(w.soort)+'</span>'+(showCat&&c?'<span class="badge">'+esc(c.naam)+'</span>':'')+'</span></span>'+
+      '<span class="teaser"><b>Gewoon gezegd</b>'+esc(teaser)+'</span>'+
+      '<span class="pop" role="img" aria-label="Hoe vaak je het hoort: '+esc(label)+'">'+dots+'</span>'+
+      '<span class="tog" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>'+
+    '</button></h2>'+
+    '<div class="panel" id="p-'+esc(w.id)+'" role="region" aria-label="Uitleg bij '+esc(w.woord)+'"'+(open?'':' inert')+'><div><div class="panel-in">'+panel+'</div></div></div>'+
+  '</li>';
+}
+
+function renderList(){
+  const list=$('#list'); if(!list) return;
+  const ws=visibleWords();
+  const showCat = state.view==='all';
+  const total = (state.view==='all'?allWords():allWords().filter(w=>w.cat===state.cat)).length;
+  const grp = (state.sort==='az'||state.sort==='za');
+  let html='', last='';
+  ws.forEach(w=>{
+    if(grp){
+      const L = norm(w.woord).replace(/[^a-z0-9]/g,'').charAt(0).toUpperCase() || '#';
+      if(L!==last){ html += '<li class="letter" aria-hidden="true">'+esc(L)+'</li>'; last=L; }
+    }
+    html += entryHtml(w,showCat);
+  });
+  list.innerHTML = html;
+  $('#count').textContent = ws.length+' van '+total+' woorden';
+  if(!ws.length){
+    const q=state.q.trim();
+    list.innerHTML = '<li class="empty"><b>?</b>'+(q?'Niets gevonden voor “'+esc(q)+'”.':'Geen woorden met deze filters.')+' Probeer een ander woord of wis de filters.</li>';
+  }
+  const exp=$('#expand'); if(exp){ const items=$$('#list .entry'); exp.textContent = items.length && items.every(li=>li.classList.contains('open'))?'Alles sluiten':'Alles openen'; }
+}
+
+function setOpen(li,open){
+  li.classList.toggle('open',open);
+  const id=li.dataset.id;
+  if(open) state.open.add(id); else state.open.delete(id);
+  const b=$('.entry-btn',li); b.setAttribute('aria-expanded',open?'true':'false');
+  const p=$('.panel',li); if(open) p.removeAttribute('inert'); else p.setAttribute('inert','');
+}
+
+function onListClick(e){
+  const btn=e.target.closest('.entry-btn');
+  if(btn){ const li=btn.closest('.entry'); setOpen(li,!li.classList.contains('open')); const items=$$('#list .entry'); $('#expand').textContent=items.every(x=>x.classList.contains('open'))?'Alles sluiten':'Alles openen'; }
+}
+
+/* ---------- gedeelde klikken, thema en tekstgrootte ---------- */
+app.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'); if(o){ if(o.dataset.open) openWord(o.dataset.open); return; }
+  const s=e.target.closest('[data-search]'); if(s){ goSearch(s.dataset.search); return; }
+  if(e.target.closest('[data-random]')) randomWord();
+});
+function storeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storeSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+const root=document.documentElement;
+const savedTheme=storeGet('wat-zei-je-thema'); if(savedTheme==='dark') root.setAttribute('data-theme','dark');
+if(storeGet('wat-zei-je-groot')==='1'){ root.setAttribute('data-size','l'); $('#size').setAttribute('aria-pressed','true'); }
+$('#theme').addEventListener('click',()=>{
+  const next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme',next); storeSet('wat-zei-je-thema',next);
+});
+$('#size').addEventListener('click',()=>{
+  const big=root.getAttribute('data-size')==='l';
+  if(big) root.removeAttribute('data-size'); else root.setAttribute('data-size','l');
+  $('#size').setAttribute('aria-pressed',big?'false':'true'); storeSet('wat-zei-je-groot',big?'0':'1');
+});
+
+buildNav();
+window.addEventListener('hashchange',renderRoute);
+renderRoute();
+})();
+</script>
+
+</body></html>
